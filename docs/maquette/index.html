@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repothernet — maquette</title>
+<style>
+/* Maquette statique de Repothernet.
+   Couleurs et polices : ambiance « Nocturne » de la charte Terminal (charte-graphique, sonical0),
+   déclinée en page publique. Polices Geist et Geist Mono sous licence SIL OFL (voir fonts/). */
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: swap;
+  src: url("fonts/geist-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: swap;
+  src: url("fonts/geist-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-display: swap;
+  src: url("fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-display: swap;
+  src: url("fonts/geist-mono-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --bg: #0B0B0D; --bg-2: #111114; --bg-3: #18181C;
+  --ink: #EDEDF0; --ink-dim: #A1A1AA; --ink-faint: #83838D;
+  --line: #222227; --line-strong: #34343B;
+  --accent: #8B7CF6; --accent-ink: #0B0B0D;
+  --ok: #4ADE80; --warn: #FACC15; --crit: #F87171;
+  --c1: #3987E5; --c2: #199E70;
+  --ui: "Geist", system-ui, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  --max: 1120px;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--ui); }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.mono { font-family: var(--mono); }
+.dim { color: var(--ink-dim); }
+.faint { color: var(--ink-faint); }
+
+/* En-tête */
+header.top { border-bottom: 1px solid var(--line); background: var(--bg-2); position: sticky; top: 0; z-index: 2; }
+header.top .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+.brand { font-family: var(--mono); font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+.brand .p { color: var(--accent); }
+.brand .cur { display: inline-block; width: .55em; height: 1.05em; background: var(--accent); vertical-align: -.15em; margin-left: 2px; }
+nav.main { display: flex; gap: 22px; font-size: 14px; color: var(--ink-dim); }
+nav.main a.on { color: var(--ink); }
+.search { margin-left: auto; display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 10px; width: 260px; color: var(--ink-faint); font-size: 13px; }
+.search kbd { margin-left: auto; font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 5px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 6px; padding: 8px 14px; font-size: 14px; font-weight: 550; border: 1px solid var(--line-strong); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* Bandeau */
+.hero { padding: 64px 0 48px; border-bottom: 1px solid var(--line); }
+.hero .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .04em; }
+.hero h1 { font-size: 44px; line-height: 1.1; letter-spacing: -.02em; font-weight: 650; margin: 14px 0 16px; max-width: 760px; }
+.hero p { font-size: 17px; color: var(--ink-dim); max-width: 640px; margin: 0 0 28px; }
+.hero .actions { display: flex; gap: 12px; }
+.term { margin-top: 40px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg-2); font-family: var(--mono); font-size: 13px; max-width: 760px; }
+.term .bar { border-bottom: 1px solid var(--line); padding: 8px 14px; color: var(--ink-faint); font-size: 12px; display: flex; gap: 6px; align-items: center; }
+.term .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); display: inline-block; }
+.term pre { margin: 0; padding: 14px 16px; line-height: 1.7; white-space: pre-wrap; }
+.term .ps { color: var(--accent); }
+.term .ok { color: var(--ok); }
+
+/* Grille principale */
+main .grid { display: grid; grid-template-columns: 1fr 340px; gap: 40px; padding-top: 44px; padding-bottom: 56px; }
+h2 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); margin: 0 0 14px; display: flex; align-items: baseline; gap: 10px; }
+h2 a { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--accent); font-size: 13px; }
+
+.card { border: 1px solid var(--line); border-radius: 8px; background: var(--bg-2); padding: 18px 20px; margin-bottom: 12px; }
+.card:hover { border-color: var(--line-strong); }
+.card .meta { display: flex; gap: 10px; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--ink-faint); flex-wrap: wrap; }
+.card h3 { font-size: 18px; font-weight: 600; margin: 8px 0 6px; letter-spacing: -.01em; }
+.card p { margin: 0; color: var(--ink-dim); font-size: 14px; }
+.card .by { margin-top: 12px; font-size: 13px; color: var(--ink-faint); display: flex; gap: 14px; }
+
+.cve { font-family: var(--mono); color: var(--ink); font-weight: 600; }
+.sev { font-family: var(--mono); font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 7px; border: 1px solid; }
+.sev.crit { color: var(--crit); border-color: color-mix(in srgb, var(--crit) 45%, transparent); background: color-mix(in srgb, var(--crit) 10%, transparent); }
+.sev.high { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); background: color-mix(in srgb, var(--warn) 9%, transparent); }
+.tag { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); border: 1px solid var(--line-strong); border-radius: 4px; padding: 1px 7px; }
+.tag.exp { color: var(--crit); border-color: color-mix(in srgb, var(--crit) 40%, transparent); }
+
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; }
+.tool { border: 1px solid var(--line); border-radius: 8px; background: var(--bg-2); padding: 16px; }
+.tool .name { font-family: var(--mono); font-weight: 600; font-size: 15px; }
+.tool .what { font-size: 13px; color: var(--ink-dim); margin: 4px 0 12px; }
+.tool code { display: block; font-family: var(--mono); font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 7px 9px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Colonne latérale */
+aside .panel { border: 1px solid var(--line); border-radius: 8px; background: var(--bg-2); margin-bottom: 20px; }
+aside .panel > h2 { padding: 14px 16px 0; }
+aside .sub { padding: 0 16px 12px; font-size: 13px; color: var(--ink-faint); margin-top: -6px; }
+.issue { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 11px 16px; border-top: 1px solid var(--line); font-size: 13px; }
+.issue .cve { font-size: 13px; }
+.issue .src { grid-column: 1 / -1; color: var(--ink-faint); font-size: 12px; }
+.issue .take { color: var(--accent); font-size: 12px; font-family: var(--mono); align-self: center; }
+.panel .foot { border-top: 1px solid var(--line); padding: 10px 16px; font-size: 13px; color: var(--accent); }
+
+.steps { list-style: none; margin: 0; padding: 4px 16px 16px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 8px 0; font-size: 13px; color: var(--ink-dim); }
+.steps li::before { content: counter(s); font-family: var(--mono); font-size: 12px; color: var(--accent-ink); background: var(--accent); border-radius: 50%; width: 22px; height: 22px; display: grid; place-items: center; }
+.steps b { color: var(--ink); font-weight: 600; }
+.steps code { font-family: var(--mono); font-size: 12px; color: var(--ink); }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.stats > div { padding: 12px 16px; }
+.stats > div + div { border-left: 1px solid var(--line); }
+.stats .n { font-family: var(--mono); font-size: 22px; font-weight: 600; }
+.stats .l { font-size: 12px; color: var(--ink-faint); }
+
+footer { border-top: 1px solid var(--line); background: var(--bg-2); font-size: 13px; color: var(--ink-faint); }
+footer .wrap { display: flex; gap: 24px; padding: 22px 24px; flex-wrap: wrap; }
+footer .right { margin-left: auto; font-family: var(--mono); }
+
+main .grid > *, .tool { min-width: 0; }
+@media (max-width: 900px) {
+  .wrap { padding: 0 16px; }
+  header.top .wrap { gap: 12px; }
+  main .grid { grid-template-columns: 1fr; }
+  .tools { grid-template-columns: 1fr; }
+  nav.main, .search { display: none; }
+  .hero h1 { font-size: 32px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="p">~/</span>repothernet<span class="cur"></span></a>
+    <nav class="main">
+      <a class="on" href="#">Veille CVE</a>
+      <a href="#">Fiches outils</a>
+      <a href="#">Sujets proposés</a>
+      <a href="#">Contribuer</a>
+    </nav>
+    <div class="search">⌕ Rechercher une CVE, un outil… <kbd>/</kbd></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">// veille et pratique en cybersécurité, par la communauté</div>
+    <h1>Les vulnérabilités du moment, analysées par celles et ceux qui les corrigent.</h1>
+    <p>Repothernet publie des analyses de CVE et des fiches outils écrites par des praticiens. Chaque contenu est proposé par pull request, relu, puis publié automatiquement.</p>
+    <div class="actions">
+      <a class="btn primary" href="#">Prendre un sujet</a>
+      <a class="btn" href="#">Comment contribuer</a>
+    </div>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i>&nbsp; contribuer en 4 commandes</div>
+      <pre><span class="ps">$</span> git switch -c veille/CVE-2026-41287
+<span class="ps">$</span> cp modeles/veille-cve.md veille/CVE-2026-41287.md
+<span class="ps">$</span> git commit -am "veille: analyse de CVE-2026-41287"
+<span class="ps">$</span> gh pr create --body "Closes #42"
+<span class="ok">✓ checks passés · relecture demandée · publication à la fusion</span></pre>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap grid">
+    <div>
+      <h2>Dernières analyses <a href="#">Toutes les analyses →</a></h2>
+
+      <article class="card">
+        <div class="meta"><span class="cve">CVE-2026-41287</span><span class="sev crit">CVSS 9.8 · critique</span><span class="tag exp">exploitée</span><span>· 28 nov. 2026</span></div>
+        <h3>Exécution de code à distance dans une passerelle VPN SSL : ce qu'il faut vérifier ce soir</h3>
+        <p>Les journaux à surveiller, la règle de détection qui a marché chez nous, et pourquoi le contournement publié ne suffit pas si l'interface d'administration est exposée.</p>
+        <div class="by"><span>par <b class="dim">@mlefevre</b>, analyste SOC</span><span>6 min</span><span>2 relecteurs</span></div>
+      </article>
+
+      <article class="card">
+        <div class="meta"><span class="cve">CVE-2026-39104</span><span class="sev high">CVSS 8.1 · élevée</span><span class="tag">Linux</span><span>· 25 nov. 2026</span></div>
+        <h3>Élévation de privilèges par le planificateur : reproduire, détecter, corriger</h3>
+        <p>Preuve de concept en laboratoire, requête de chasse pour l'EDR et liste des distributions corrigées au 25 novembre.</p>
+        <div class="by"><span>par <b class="dim">@kbenali</b>, pentesteuse</span><span>9 min</span><span>3 relecteurs</span></div>
+      </article>
+
+      <article class="card">
+        <div class="meta"><span class="cve">CVE-2026-37720</span><span class="sev high">CVSS 7.5 · élevée</span><span class="tag">Web</span><span>· 21 nov. 2026</span></div>
+        <h3>Désérialisation dans un CMS PHP répandu : le correctif casse les extensions, voici comment s'en sortir</h3>
+        <p>Retour d'expérience sur un parc de 40 sites : ordre de mise à jour, extensions à tester d'abord, règle WAF provisoire.</p>
+        <div class="by"><span>par <b class="dim">@tdurand</b>, administrateur web</span><span>7 min</span><span>2 relecteurs</span></div>
+      </article>
+
+      <h2 style="margin-top:36px">Fiches outils <a href="#">Toutes les fiches →</a></h2>
+      <div class="tools" style="margin-top:0">
+        <div class="tool"><div class="name">nmap</div><div class="what">Découverte réseau et des services</div><code>nmap -sV -sC -p- --min-rate 2000 10.0.0.0/24</code></div>
+        <div class="tool"><div class="name">Wireshark</div><div class="what">Filtres d'analyse de capture</div><code>tls.handshake.type == 1 &amp;&amp; !tls.handshake.extensions_server_name</code></div>
+        <div class="tool"><div class="name">Volatility 3</div><div class="what">Analyse de mémoire vive</div><code>vol -f mem.raw windows.pstree</code></div>
+      </div>
+    </div>
+
+    <aside>
+      <section class="panel">
+        <h2>Sujets proposés <a href="#">Tout voir →</a></h2>
+        <div class="sub">Repérés chaque matin dans les avis du CERT-FR. À vous d'en faire une analyse.</div>
+        <div class="issue"><span class="cve">CVE-2026-42011</span><span class="sev crit">9.1</span><span class="src">#47 · avis CERT-FR du 1er déc. · navigateur</span></div>
+        <div class="issue"><span class="cve">CVE-2026-41950</span><span class="sev high">8.8</span><span class="src">#46 · avis CERT-FR du 30 nov. · hyperviseur</span></div>
+        <div class="issue"><span class="cve">CVE-2026-41733</span><span class="sev high">7.8</span><span class="src">#45 · avis CERT-FR du 29 nov. · pare-feu</span></div>
+        <div class="issue"><span class="cve">CVE-2026-41602</span><span class="tag">6.5</span><span class="src">#44 · avis CERT-FR du 29 nov. · messagerie</span></div>
+        <div class="foot">Prendre un sujet sur GitHub →</div>
+      </section>
+
+      <section class="panel">
+        <h2>Contribuer</h2>
+        <ol class="steps">
+          <li><span><b>Choisir un sujet</b> parmi les issues <code>proposition</code> et s'y assigner.</span></li>
+          <li><span><b>Rédiger</b> à partir du modèle, sur une branche à votre nom.</span></li>
+          <li><span><b>Ouvrir la pull request</b> avec <code>Closes #n</code> : les vérifications automatiques tournent.</span></li>
+          <li><span><b>Relecture</b> par deux membres, puis publication automatique à la fusion.</span></li>
+        </ol>
+        <div class="stats">
+          <div><div class="n">128</div><div class="l">analyses publiées</div></div>
+          <div><div class="n">37</div><div class="l">contributeurs</div></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Repothernet · contenus sous licence CC BY-SA 4.0</span>
+    <a href="#">Code de conduite</a>
+    <a href="#">Politique de modération</a>
+    <span class="right">généré par Eleventy · publié par GitHub Actions</span>
+  </div>
+</footer>
+
+</body>
+</html>
