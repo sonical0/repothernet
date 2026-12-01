@@ -18,19 +18,16 @@ Site communautaire statique francophone de cybersécurité, contributions par Gi
 README : concept, public, « Pourquoi Git ? », maquette (docs/maquette/index.html, modes sombre/clair,
 captures docs/maquette.png et maquette-clair.png), pile technique, crédits. doc/ (consignes) est ignoré.
 
+## Fait sur la branche atelier1-etape3
+Étape 3 : section README « Processus de contribution », modeles/, .github/ISSUE_TEMPLATE/, pull_request_template.md.
+Étape 4 : section README « Modération » (12 options, relecteur obligatoire humain ou LLM DeepSeek/Gemini).
+Étape 5 : skills/contribuer-veille-cve et skills/moderer-contribution (SKILL.md + checklist, grille, réponses types).
+Propositions de Tristan (main, b37b62f) fusionnées et intégrées : tutoriels de correction, avis 1-5 via giscus, organisation des branches, filtrage par mots-clés, classement par environnement, score de la communauté.
+
 ## À faire — atelier 1 (rendu avant le 14/12, dépôt public)
-1. Étape 3 — section « Processus de contribution » du README : le ou les processus détaillés
-   (issue proposition → PR), un pour la veille CVE et un pour les fiches outils ; envisager des
-   commandes GitOps (ex. commentaire `/prendre` sur une issue qui assigne, `/relu` qui ajoute un label).
-   Ajouter les modèles : `modeles/veille-cve.md`, `modeles/fiche-outil.md`, `.github/ISSUE_TEMPLATE/`,
-   `.github/pull_request_template.md`.
-2. Étape 4 — section « Modération des contributions » : toutes les options (sécurisation, présélection,
-   annotation, scoring, filtrage) par priorité décroissante, chacune avec description, valeur ou gain
-   de temps, faisabilité et piste technique (ex. lint du front matter, vérif que la CVE existe,
-   liens morts, CODEOWNERS, 2 relecteurs, labels auto, détection de doublons, score de qualité).
-3. Étape 5 — dossier `skills/` : au moins `skills/contribuer-veille-cve/SKILL.md` et
-   `skills/moderer-contribution/SKILL.md` (kebab-case), qui décrivent les procédures des étapes 3 et 4,
-   avec les documents utiles (modèles de réponse de modération…).
+1. ~~Étape 3~~ faite (voir ci-dessus).
+2. ~~Étape 4~~ faite (voir ci-dessus).
+3. ~~Étape 5~~ faite (voir ci-dessus).
 
 ## Règles
 - La régularité des commits et leurs messages comptent autant que le contenu : un commit par étape
