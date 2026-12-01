@@ -37,11 +37,28 @@ La maquette est une page HTML statique : [`docs/maquette/index.html`](docs/maque
 
 ## Processus de contribution
 
-*À venir (atelier 1, étape 3).*
+Les contributions se répartissent sur deux facteurs :
+    - suite à la publication des CVE déposées et sélectionnables sur le site, les utilisateurs peuvent créer des tutoriels afin de corriger les vulnérabilités ciblées. Ces tutoriels sont soumis aux avis communautaires avec un système de notation (barème classique : 1 à 5) et peuvent être commentées à des fins d'enrichissements ou de questionnement des solutions proposées.
+    - les utilisateurs peuvent créer des fiches outils techniques courtes et normées, détaillant ce qu'ils souhaitent : partager des bonnes pratiques de cybersécurité, des commandes clés pour administrer des systèmes spécifiques et détailler les pièges à éviter pour les débutants mais aussi les confirmés.
+    - Quid des GitOps commands abordées?
+
+L'objectif du site est de renseigner les alertes cyber et les bonnes pratiques avec une structure cadrée, tout en laissant les libertés qu'offre un forum pour recueillir informations et critiques. L'ouverture d'un nouveau sujet donnera lieu à la formation d'une nouvelle branche.
+(voir la gestion : 
+- branches principales par environnement (commit devant être validée par modération manuelle ou via agent dédié) et ouverture de sujet CVE et bonnes pratiques sous la forme de sous-branches commitées automatiquement si filtre de modération ok
+- branches par CVE
+- ...)
+
+L'ensemble des contributions seront historisées à l'aide de Git. Les commit pourront être automatisés via Git, tant qu'ils respectent les règles de modération.
 
 ## Modération des contributions
 
-*À venir (atelier 1, étape 4).*
+La modération des contributions s'articulera en plusieurs points : 
+    - pré-selection des sujets via environnement puis CVE - nature de la contribution (tutoriel ou fiche outil)
+    - sécurisation : à compléter
+    - système de scoring des contributions pour faire ressortir via l'algorithme les topics les plus pertinents et commentés (règles de gestion de trafic)
+    - modération passive par mots clés sur l'ensemble des contributions du site : langage et termes inapproprés, flags pour diffusion d'adresses mail ou informations sensibles RGPD
+    - ...
+    
 
 ## Pile technique
 
