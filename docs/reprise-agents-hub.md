@@ -21,14 +21,13 @@ captures docs/maquette.png et maquette-clair.png), pile technique, crédits. doc
 ## Fait sur la branche atelier1-etape3
 Étape 3 : section README « Processus de contribution », modeles/, .github/ISSUE_TEMPLATE/, pull_request_template.md.
 Étape 4 : section README « Modération » (12 options, relecteur obligatoire humain ou LLM DeepSeek/Gemini).
+Étape 5 : skills/contribuer-veille-cve et skills/moderer-contribution (SKILL.md + checklist, grille, réponses types).
 (Tristan n'avait rien poussé sur origin au moment du pull ; vérifier avant fusion.)
 
 ## À faire — atelier 1 (rendu avant le 14/12, dépôt public)
 1. ~~Étape 3~~ faite (voir ci-dessus).
 2. ~~Étape 4~~ faite (voir ci-dessus).
-3. Étape 5 — dossier `skills/` : au moins `skills/contribuer-veille-cve/SKILL.md` et
-   `skills/moderer-contribution/SKILL.md` (kebab-case), qui décrivent les procédures des étapes 3 et 4,
-   avec les documents utiles (modèles de réponse de modération…).
+3. ~~Étape 5~~ faite (voir ci-dessus).
 
 ## Règles
 - La régularité des commits et leurs messages comptent autant que le contenu : un commit par étape
