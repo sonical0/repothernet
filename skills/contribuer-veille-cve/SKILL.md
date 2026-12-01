@@ -10,13 +10,14 @@ Procédure détaillée dans la section « Processus de contribution » du README
 ## Étapes
 
 1. **Choisir un sujet** : une issue au label `proposition`, non assignée. Commenter `/prendre` pour se l'assigner.
-2. **Créer la branche** depuis `main` : `veille/CVE-AAAA-NNNN`. Ne jamais committer sur `main`.
-3. **Créer le fichier** : copier `modeles/veille-cve.md` vers `veille/CVE-AAAA-NNNN.md`.
-4. **Remplir le front matter** : `titre`, `cve`, `auteur`, `date`, `gravite`, `exploitee`, `produits`, `sources` (au moins l'avis CERT-FR).
-5. **Rédiger** les sections du modèle, en français : résumé, ce qui est touché, exploitation, détection, correction ou contournement.
-6. **Contrôler** avec `checklist.md` (dans ce dossier).
-7. **Committer** : message en français, format `docs: analyse de CVE-AAAA-NNNN`.
-8. **Ouvrir la PR** avec le modèle de PR et `Closes #n`, puis attendre les contrôles et la relecture.
+2. **Vérifier l'absence de doublon** : l'identifiant CVE est unique. Chercher `CVE-AAAA-NNNN` dans `veille/` (nom de fichier et ligne `cve:`), dans les PR ouvertes et dans les issues. S'il existe déjà, ne pas écrire une seconde analyse : enrichir l'existante ou choisir un autre sujet.
+3. **Créer la branche** depuis `main` : `veille/CVE-AAAA-NNNN`. Ne jamais committer sur `main`.
+4. **Créer le fichier** : copier `modeles/veille-cve.md` vers `veille/CVE-AAAA-NNNN.md`.
+5. **Remplir le front matter** : `titre`, `cve`, `auteur`, `date`, `gravite`, `exploitee`, `produits`, `sources` (au moins l'avis CERT-FR).
+6. **Rédiger** les sections du modèle, en français : résumé, ce qui est touché, exploitation, détection, correction ou contournement.
+7. **Contrôler** avec `checklist.md` (dans ce dossier).
+8. **Committer** : message en français, format `docs: analyse de CVE-AAAA-NNNN`.
+9. **Ouvrir la PR** avec le modèle de PR et `Closes #n`, puis attendre les contrôles et la relecture.
 
 ## Choisir les valeurs du front matter
 

@@ -43,7 +43,7 @@ Dans les deux cas, on ne modifie jamais `main` directement : tout passe par une 
 
 1. **Sujet** : le robot a ouvert une issue `proposition` pour une CVE. On la choisit dans la liste des issues ouvertes.
 2. **Prise en charge** : on commente `/prendre` sur l'issue. Un workflow nous l'assigne, ce qui évite que deux personnes écrivent sur le même sujet.
-3. **Branche** : `veille/CVE-AAAA-NNNN` depuis `main`.
+3. **Branche** : `veille/CVE-AAAA-NNNN` (après avoir vérifié qu'aucune analyse ni PR n'existe déjà pour cet identifiant) depuis `main`.
 4. **Rédaction** : on copie `modeles/veille-cve.md` vers `veille/CVE-AAAA-NNNN.md` et on le remplit (résumé, produits touchés, exploitation, détection, correction).
 5. **PR** : on l'ouvre avec le modèle de PR et la mention `Closes #n`, qui ferme l'issue à la fusion.
 6. **Contrôles automatiques** : front matter, nom du fichier, liens, existence de la CVE (voir « Modération »).
@@ -84,7 +84,7 @@ Principe : **aucune contribution n'est fusionnée sans au moins un relecteur aut
 | 4 | Sécurisation | **Contrôles automatiques bloquants** | Évite les allers-retours sur les erreurs mécaniques | ★ | Workflow : front matter complet (script Node sans dépendance), nom de fichier `CVE-AAAA-NNNN.md`, fichiers modifiés limités à `veille/` ou `fiches/` |
 | 5 | Présélection | **Vérification que la CVE existe** | Bloque les CVE inventées ou mal recopiées | ★★ | Appel à l'API publique du CVE ou du NVD avec l'identifiant du front matter |
 | 6 | Filtrage | **Détection de contenu dangereux** | Pas de secret, de donnée personnelle ni de code d'exploitation complet publiés | ★★ | Recherche de motifs (clés, adresses e-mail, blocs de code très longs) ; le modèle de langage signale les cas douteux |
-| 7 | Présélection | **Dédoublonnage** | Une CVE = une analyse ; évite le travail en double | ★ | Vérifier qu'aucun `veille/CVE-xxx.md` ni PR ouverte n'existe pour cet identifiant ; `/prendre` refuse une issue déjà assignée |
+| 7 | Présélection | **Dédoublonnage par identifiant CVE** | L'identifiant `CVE-AAAA-NNNN` est la clé unique : une CVE = une analyse ; évite le travail en double | ★ | Script du workflow : extrait l'identifiant du front matter (`cve:`), vérifie son format, puis cherche le même identifiant dans les fichiers de `veille/`, les PR ouvertes et les issues ; refuse s'il existe déjà. `/prendre` refuse une issue déjà assignée |
 | 8 | Filtrage | **Liens morts et sources** | Contenu vérifiable ; au moins une source officielle | ★ | Vérificateur de liens (requête HTTP simple) dans le workflow |
 | 9 | Annotation | **Labels automatiques** | La file de relecture se trie d'un coup d'œil | ★ | `veille`/`fiche` selon le dossier, `relu` par `/relu`, `corrections` si un contrôle échoue |
 | 10 | Sécurisation | **Deux relecteurs pour les CVE critiques** | Plus de sûreté quand une erreur est coûteuse | ★ | Protection de branche à 2 approbations, ou règle du workflow quand `gravite: critique` |

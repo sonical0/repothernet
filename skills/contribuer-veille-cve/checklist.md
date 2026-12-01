@@ -1,6 +1,7 @@
 # Liste de contrôle avant la PR (veille CVE)
 
 - [ ] L'issue m'est assignée (`/prendre`)
+- [ ] Aucun doublon : identifiant cherché dans `veille/`, les PR et les issues
 - [ ] Branche `veille/CVE-AAAA-NNNN` créée depuis `main`
 - [ ] Fichier `veille/CVE-AAAA-NNNN.md` issu de `modeles/veille-cve.md`
 - [ ] Front matter complet, identifiant CVE exact

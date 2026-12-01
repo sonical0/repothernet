@@ -11,7 +11,7 @@ Pour chaque critère : conforme, à corriger ou bloquant. Les critères valent p
 | Modèle | Front matter et sections du modèle respectés ? |
 | Sécurité | Secret, donnée personnelle ou code d'exploitation complet présents ? (**bloquant**) |
 | Originalité | Texte rédigé par l'auteur, pas recopié de l'avis ? |
-| Doublon | Une analyse ou une PR existe-t-elle déjà pour cette CVE ou cet outil ? |
+| Doublon | L'identifiant `CVE-AAAA-NNNN` (front matter, identique au nom du fichier) apparaît-il déjà dans `veille/`, une PR ouverte ou une issue ? Pour une fiche outil : le même nom d'outil ? |
 
 ## Fiche outil
 

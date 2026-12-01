@@ -14,7 +14,7 @@ Poussez vos modifications sur la même branche, la PR se mettra à jour.
 Un contrôle automatique a échoué : (nom du contrôle, message). Corrigez-le et poussez ; je relirai le fond ensuite.
 
 ## Doublon
-Cette CVE est déjà traitée dans (lien PR ou fichier). Pouvez-vous enrichir cette analyse plutôt qu'en ouvrir une nouvelle ? Une autre issue `proposition` est peut-être libre.
+L'identifiant CVE-AAAA-NNNN est déjà traité dans (lien PR ou fichier). Pouvez-vous enrichir cette analyse plutôt qu'en ouvrir une nouvelle ? Une autre issue `proposition` est peut-être libre.
 
 ## Contenu dangereux
 Je ne peux pas fusionner en l'état : le contenu contient (secret, donnée personnelle ou code d'exploitation complet). Retirez-le et décrivez le principe sans la charge complète. Si un secret a été publié, changez-le sans attendre.
