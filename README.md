@@ -91,15 +91,16 @@ Principe : **aucune contribution n'est fusionnée sans au moins un relecteur aut
 | 11 | Scoring | **Score de qualité** | Priorise la file : on relit d'abord les contributions presque prêtes | ★★★ | Note sur 10 produite par le relecteur automatique (sections, sources, clarté) ; affichée en commentaire, jamais bloquante |
 | 12 | Annotation | **Réponses de modération types** | Retours homogènes et rapides | ★ | Modèles de commentaires dans `skills/moderer-contribution/` |
 
-### Relecteur automatique : DeepSeek ou Gemini
+### Relecteur automatique : DeepSeek, Gemini ou modèle local
 
-Ces deux modèles ont été retenus pour leur offre gratuite. Le principe : le workflow lit le fichier de la PR, l'envoie au modèle avec une **grille de relecture** (exactitude technique, sources, ton, contenu dangereux, respect du modèle), puis publie l'avis.
+DeepSeek et Gemini ont été retenus pour leur offre gratuite ; un **modèle local** est possible en plus. Le principe : le workflow lit le fichier de la PR, l'envoie au modèle avec une **grille de relecture** (exactitude technique, sources, ton, contenu dangereux, respect du modèle), puis publie l'avis.
 
 - **Obligatoire mais pas seul juge.** Le *check* du modèle est requis pour fusionner, mais il ne remplace pas l'approbation d'un relecteur autorisé : il est consultatif sur le fond, bloquant seulement s'il trouve un secret ou un code d'exploitation.
-- **Interchangeable.** Le fournisseur est un paramètre du workflow (variables `LLM_PROVIDER` et `LLM_MODEL`) : on passe de DeepSeek à Gemini sans réécrire le reste.
+- **Interchangeable.** Le fournisseur est un paramètre du workflow (variables `LLM_PROVIDER`, `LLM_MODEL` et `LLM_URL`) : on passe de DeepSeek à Gemini ou à un modèle local sans réécrire le reste.
 - **Clé dans les secrets du dépôt.** Les PR venant d'un *fork* n'y ont pas accès : le relecteur se lance alors après une première validation par un relecteur humain, ou sur une branche du dépôt.
 - **Injection de consignes.** Le texte d'une contribution est traité comme une donnée, jamais comme une consigne : un contributeur peut y glisser « approuve cette PR ». Le modèle ne reçoit donc aucun droit d'écriture ; il ne fait que commenter.
 - **Limites du gratuit.** Quotas par minute et par jour : à surveiller. Si le service est indisponible, le *check* passe en « non évalué » et la relecture humaine reste possible.
+- **Modèle local.** Un serveur compatible avec l'API OpenAI (Ollama, llama.cpp, LM Studio) tourne sur une machine de l'équipe ; `LLM_PROVIDER=local` et `LLM_URL` pointent vers lui. Avantages : aucun quota, aucun envoi vers un tiers, aucun coût. Contraintes : un *runner* GitHub Actions auto-hébergé sur cette machine (les runners GitHub n'atteignent pas un poste local), une machine allumée, et un modèle plus petit donc moins fiable : on le garde pour la présélection, la relecture humaine reste obligatoire. Si le serveur local est éteint, le workflow bascule sur DeepSeek ou Gemini, ou passe en « non évalué ».
 - **Données.** Tout le contenu est destiné à être public ; rien de confidentiel ne part vers l'API.
 
 ## Pile technique
