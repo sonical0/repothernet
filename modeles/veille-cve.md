@@ -3,6 +3,7 @@ titre: "CVE-AAAA-NNNN : titre court de l'analyse"
 cve: CVE-AAAA-NNNN
 auteur: pseudo
 date: AAAA-MM-JJ
+environnement: web # windows | linux | web | reseau | cloud | autre
 gravite: critique # faible | moyenne | haute | critique
 exploitee: non # oui | non | inconnu
 produits: ["Produit 1.2 à 1.4"]

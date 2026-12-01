@@ -3,6 +3,7 @@
 Closes #
 
 - [ ] Veille CVE (`veille/CVE-AAAA-NNNN.md`)
+- [ ] Tutoriel de correction (`tutoriels/CVE-AAAA-NNNN-environnement.md`)
 - [ ] Fiche outil (`fiches/nom-outil.md`)
 
 ## Liste de contrôle

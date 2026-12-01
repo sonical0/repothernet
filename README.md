@@ -37,7 +37,7 @@ La maquette est une page HTML statique : [`docs/maquette/index.html`](docs/maque
 
 ## Processus de contribution
 
-Dans les deux cas, on ne modifie jamais `main` directement : tout passe par une branche et une *pull request* (PR).
+Trois types de contributions : l'**analyse d'une CVE**, le **tutoriel de correction** qui la complète, et la **fiche outil**. Dans tous les cas, on ne modifie jamais `main` directement : tout passe par une branche et une *pull request* (PR).
 
 ### Veille CVE commentée
 
@@ -57,6 +57,29 @@ Dans les deux cas, on ne modifie jamais `main` directement : tout passe par une 
 3. **Rédaction** : on copie `modeles/fiche-outil.md` vers `fiches/nom-outil.md` (usage, commandes clés, pièges).
 4. **PR, contrôles, relecture, fusion** : comme pour la veille CVE.
 
+### Tutoriel de correction
+
+Une fois l'analyse d'une CVE publiée, chacun peut proposer un tutoriel pas à pas pour corriger ou contourner la vulnérabilité dans un environnement précis (Windows Server, Debian, pare-feu…). Plusieurs tutoriels peuvent exister pour une même CVE : un par environnement.
+
+1. **Branche** : `tutoriel/CVE-AAAA-NNNN-environnement` depuis `main`.
+2. **Rédaction** : on copie `modeles/tutoriel-correction.md` vers `tutoriels/CVE-AAAA-NNNN-environnement.md` (prérequis, étapes, vérification, retour arrière).
+3. **PR, contrôles, relecture, fusion** : comme pour la veille CVE. Le tutoriel s'affiche sous l'analyse de sa CVE.
+
+### Avis de la communauté
+
+Chaque page publiée (analyse, tutoriel, fiche) peut être **notée de 1 à 5 et commentée** : pour enrichir une solution, poser une question ou signaler une erreur. Le site reste statique : les commentaires et les notes sont stockés dans les **GitHub Discussions** du dépôt et affichés sur la page par [giscus](https://giscus.app/fr). Une remarque qui demande une correction devient une PR, comme toute contribution.
+
+### Organisation des branches
+
+| Branche | Rôle |
+|---|---|
+| `main` | Le site publié (environnement de production). Protégée : on n'y entre que par une PR relue |
+| `veille/CVE-AAAA-NNNN` | Une branche par CVE analysée ; l'identifiant évite les doublons |
+| `tutoriel/CVE-AAAA-NNNN-environnement` | Une branche par tutoriel, rattachée à sa CVE |
+| `fiche/nom-outil` | Une branche par fiche outil |
+
+Chaque PR peut être publiée dans un environnement de **prévisualisation** (un aperçu du site avec la contribution) pour que le relecteur voie le rendu avant la fusion.
+
 ### Commandes sur les issues et les PR
 
 | Commande | Où | Effet |
@@ -68,7 +91,7 @@ Ces commandes sont de petits workflows GitHub Actions déclenchés par un commen
 
 ### Modèles fournis
 
-- `modeles/veille-cve.md` et `modeles/fiche-outil.md` : squelettes des contenus ;
+- `modeles/veille-cve.md`, `modeles/tutoriel-correction.md` et `modeles/fiche-outil.md` : squelettes des contenus ;
 - `.github/ISSUE_TEMPLATE/` : sujet proposé (CVE) et proposition de fiche outil ;
 - `.github/pull_request_template.md` : liste de contrôle du contributeur.
 
@@ -81,15 +104,18 @@ Principe : **aucune contribution n'est fusionnée sans au moins un relecteur aut
 | 1 | Sécurisation | **Relecture obligatoire avant fusion** par un relecteur autorisé | Aucun contenu publié sans regard tiers ; c'est la base de la confiance | ★ | Protection de la branche `main` : PR obligatoire, 1 approbation minimum, pas de contournement, même pour les administrateurs |
 | 2 | Sécurisation | **Liste des relecteurs autorisés** | Seules les personnes de confiance peuvent valider | ★ | Fichier `CODEOWNERS` + option « review from Code Owners » ; l'équipe `relecteurs` en lecture seule sur les secrets |
 | 3 | Présélection | **Relecteur automatique (modèle de langage)** | Premier avis en quelques minutes, 24 h/24, sans mobiliser un humain | ★★ | Workflow Actions sur la PR : envoie le fichier et une grille de relecture (voir ci-dessous) à l'API DeepSeek ou Gemini, poste le résultat en commentaire et en *check* |
-| 4 | Sécurisation | **Contrôles automatiques bloquants** | Évite les allers-retours sur les erreurs mécaniques | ★ | Workflow : front matter complet (script Node sans dépendance), nom de fichier `CVE-AAAA-NNNN.md`, fichiers modifiés limités à `veille/` ou `fiches/` |
+| 4 | Sécurisation | **Contrôles automatiques bloquants** | Évite les allers-retours sur les erreurs mécaniques | ★ | Workflow : front matter complet (script Node sans dépendance), nom de fichier `CVE-AAAA-NNNN.md`, fichiers modifiés limités à `veille/`, `tutoriels/` ou `fiches/` |
 | 5 | Présélection | **Vérification que la CVE existe** | Bloque les CVE inventées ou mal recopiées | ★★ | Appel à l'API publique du CVE ou du NVD avec l'identifiant du front matter |
 | 6 | Filtrage | **Détection de contenu dangereux** | Pas de secret, de donnée personnelle ni de code d'exploitation complet publiés | ★★ | Recherche de motifs (clés, adresses e-mail, blocs de code très longs) ; le modèle de langage signale les cas douteux |
-| 7 | Présélection | **Dédoublonnage par identifiant CVE** | L'identifiant `CVE-AAAA-NNNN` est la clé unique : une CVE = une analyse ; évite le travail en double | ★ | Script du workflow : extrait l'identifiant du front matter (`cve:`), vérifie son format, puis cherche le même identifiant dans les fichiers de `veille/`, les PR ouvertes et les issues ; refuse s'il existe déjà. `/prendre` refuse une issue déjà assignée |
-| 8 | Filtrage | **Liens morts et sources** | Contenu vérifiable ; au moins une source officielle | ★ | Vérificateur de liens (requête HTTP simple) dans le workflow |
-| 9 | Annotation | **Labels automatiques** | La file de relecture se trie d'un coup d'œil | ★ | `veille`/`fiche` selon le dossier, `relu` par `/relu`, `corrections` si un contrôle échoue |
-| 10 | Sécurisation | **Deux relecteurs pour les CVE critiques** | Plus de sûreté quand une erreur est coûteuse | ★ | Protection de branche à 2 approbations, ou règle du workflow quand `gravite: critique` |
-| 11 | Scoring | **Score de qualité** | Priorise la file : on relit d'abord les contributions presque prêtes | ★★★ | Note sur 10 produite par le relecteur automatique (sections, sources, clarté) ; affichée en commentaire, jamais bloquante |
-| 12 | Annotation | **Réponses de modération types** | Retours homogènes et rapides | ★ | Modèles de commentaires dans `skills/moderer-contribution/` |
+| 7 | Filtrage | **Filtrage par mots-clés** | Écarte le langage inapproprié et repère les données personnelles (RGPD) avant toute relecture humaine | ★ | Liste de mots et de motifs (adresses e-mail, numéros de téléphone) appliquée par le workflow à chaque PR **et** aux commentaires des Discussions ; signalement par label, jamais de suppression automatique |
+| 8 | Présélection | **Dédoublonnage par identifiant CVE** | L'identifiant `CVE-AAAA-NNNN` est la clé unique : une CVE = une analyse ; évite le travail en double | ★ | Script du workflow : extrait l'identifiant du front matter (`cve:`), vérifie son format, puis cherche le même identifiant dans les fichiers de `veille/`, les PR ouvertes et les issues ; refuse s'il existe déjà. `/prendre` refuse une issue déjà assignée |
+| 9 | Filtrage | **Liens morts et sources** | Contenu vérifiable ; au moins une source officielle | ★ | Vérificateur de liens (requête HTTP simple) dans le workflow |
+| 10 | Annotation | **Labels automatiques** | La file de relecture se trie d'un coup d'œil | ★ | `veille`/`fiche` selon le dossier, `relu` par `/relu`, `corrections` si un contrôle échoue |
+| 11 | Sécurisation | **Deux relecteurs pour les CVE critiques** | Plus de sûreté quand une erreur est coûteuse | ★ | Protection de branche à 2 approbations, ou règle du workflow quand `gravite: critique` |
+| 12 | Scoring | **Score de qualité** | Priorise la file : on relit d'abord les contributions presque prêtes | ★★★ | Note sur 10 produite par le relecteur automatique (sections, sources, clarté) ; affichée en commentaire, jamais bloquante |
+| 13 | Annotation | **Réponses de modération types** | Retours homogènes et rapides | ★ | Modèles de commentaires dans `skills/moderer-contribution/` |
+| 14 | Présélection | **Classement par environnement puis par type** | Chacun relit et lit ce qu'il connaît : un spécialiste Windows ne voit que les contributions Windows | ★ | Champ `environnement` du front matter des analyses et tutoriels (windows, linux, web, réseau…), `categorie` pour les fiches, et type (analyse, tutoriel, fiche) transformés en labels ; filtres par label dans la liste des PR et sur le site |
+| 15 | Scoring | **Score de la communauté** | Les contenus les mieux notés et les plus commentés remontent en tête ; les contenus mal notés sont signalés pour relecture | ★★★ | Notes et réactions des GitHub Discussions (giscus) relevées par un workflow planifié, qui écrit un fichier de données lu par Eleventy au build |
 
 ### Relecteur automatique : DeepSeek, Gemini ou modèle local
 

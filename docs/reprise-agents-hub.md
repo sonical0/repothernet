@@ -22,7 +22,7 @@ captures docs/maquette.png et maquette-clair.png), pile technique, crédits. doc
 Étape 3 : section README « Processus de contribution », modeles/, .github/ISSUE_TEMPLATE/, pull_request_template.md.
 Étape 4 : section README « Modération » (12 options, relecteur obligatoire humain ou LLM DeepSeek/Gemini).
 Étape 5 : skills/contribuer-veille-cve et skills/moderer-contribution (SKILL.md + checklist, grille, réponses types).
-(Tristan n'avait rien poussé sur origin au moment du pull ; vérifier avant fusion.)
+Propositions de Tristan (main, b37b62f) fusionnées et intégrées : tutoriels de correction, avis 1-5 via giscus, organisation des branches, filtrage par mots-clés, classement par environnement, score de la communauté.
 
 ## À faire — atelier 1 (rendu avant le 14/12, dépôt public)
 1. ~~Étape 3~~ faite (voir ci-dessus).
