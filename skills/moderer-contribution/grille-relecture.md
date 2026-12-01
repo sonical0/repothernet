@@ -1,6 +1,6 @@
 # Grille de relecture
 
-Pour chaque critère : conforme, à corriger ou bloquant.
+Pour chaque critère : conforme, à corriger ou bloquant. Les critères valent pour une veille CVE ; la section « Fiche outil » complète pour les fiches.
 
 | Critère | Questions |
 |---|---|
@@ -12,3 +12,14 @@ Pour chaque critère : conforme, à corriger ou bloquant.
 | Sécurité | Secret, donnée personnelle ou code d'exploitation complet présents ? (**bloquant**) |
 | Originalité | Texte rédigé par l'auteur, pas recopié de l'avis ? |
 | Doublon | Une analyse ou une PR existe-t-elle déjà pour cette CVE ou cet outil ? |
+
+## Fiche outil
+
+| Critère | Questions |
+|---|---|
+| Utilité | La fiche tient-elle en une page et répond-elle à un besoin courant ? |
+| Commandes | Les commandes sont-elles exactes, testées, et expliquées en une ligne ? |
+| Installation | La méthode et la vérification de version sont-elles indiquées ? |
+| Pièges | Au moins un piège réel (droits, option dangereuse, faux positifs) ? |
+| Légalité | Rappel d'utiliser l'outil seulement sur des systèmes autorisés, si l'outil est offensif ? |
+| Sources | Lien vers la documentation officielle ? |

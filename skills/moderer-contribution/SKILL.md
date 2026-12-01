@@ -9,7 +9,7 @@ Procédure détaillée dans la section « Modération des contributions » du RE
 
 ## Étapes
 
-1. **Vérifier les contrôles automatiques** : front matter, nom du fichier, liens, existence de la CVE. S'ils échouent, répondre avec le modèle « corrections » sans relire le fond.
+1. **Vérifier les contrôles** : front matter, nom du fichier, liens, existence de la CVE. Ils seront automatisés (atelier 2) ; en attendant, le relecteur les fait à la main avec la grille. En cas d'échec, répondre avec le modèle « corrections » sans relire le fond.
 2. **Relire avec la grille** (`grille-relecture.md`) : exactitude technique, sources, clarté, contenu dangereux, respect du modèle.
 3. **Décider** :
    - conforme : approuver, puis commenter `/relu` ;

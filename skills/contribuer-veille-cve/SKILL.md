@@ -18,6 +18,12 @@ Procédure détaillée dans la section « Processus de contribution » du README
 7. **Committer** : message en français, format `docs: analyse de CVE-AAAA-NNNN`.
 8. **Ouvrir la PR** avec le modèle de PR et `Closes #n`, puis attendre les contrôles et la relecture.
 
+## Choisir les valeurs du front matter
+
+- `gravite` : suivre le score CVSS de l'avis ou du NVD (https://nvd.nist.gov/vuln/detail/CVE-AAAA-NNNN) : moins de 4 = faible, 4 à 6,9 = moyenne, 7 à 8,9 = haute, 9 et plus = critique. Si l'avis ne donne pas de score, le dire dans le texte.
+- `exploitee` : `oui` seulement si une source cite une exploitation observée (avis, base KEV de la CISA) ; `non` si aucune ; `inconnu` sinon.
+- Vérifier que l'identifiant existe : https://cveawg.mitre.org/api/cve/CVE-AAAA-NNNN doit répondre.
+
 ## Règles de fond
 
 - Apporter ce que l'avis brut ne dit pas : exploitation observée, détection concrète, contournement testé.
