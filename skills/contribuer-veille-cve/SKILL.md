@@ -11,7 +11,7 @@ Procédure détaillée dans la section « Processus de contribution » du README
 
 1. **Choisir un sujet** : une issue au label `proposition`, non assignée. Commenter `/prendre` pour se l'assigner.
 2. **Vérifier l'absence de doublon** : l'identifiant CVE est unique. Chercher `CVE-AAAA-NNNN` dans `veille/` (nom de fichier et ligne `cve:`), dans les PR ouvertes et dans les issues. S'il existe déjà, ne pas écrire une seconde analyse : enrichir l'existante ou choisir un autre sujet.
-3. **Créer la branche** depuis `main` : `veille/CVE-AAAA-NNNN`. Ne jamais committer sur `main`.
+3. **Créer la branche** depuis `dev` : `veille/CVE-AAAA-NNNN`. Ne jamais committer sur `dev` ni sur `main` ; la PR vise `dev`.
 4. **Créer le fichier** : copier `modeles/veille-cve.md` vers `veille/CVE-AAAA-NNNN.md`.
 5. **Remplir le front matter** : `titre`, `cve`, `auteur`, `date`, `gravite`, `exploitee`, `produits`, `sources` (au moins l'avis CERT-FR).
 6. **Rédiger** les sections du modèle, en français : résumé, ce qui est touché, exploitation, détection, correction ou contournement.

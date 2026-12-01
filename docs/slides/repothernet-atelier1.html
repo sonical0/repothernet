@@ -388,7 +388,7 @@
 <section class="slide">
 <p class="eyebrow">Le processus de contribution</p>
 <h2>Du sujet proposé à la page publiée, tout passe par Git</h2>
-<div class="flow"><div class="step"><span class="num">1</span><span>Le robot ouvre une issue <code>proposition</code> par CVE</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">2</span><span><code>/prendre</code> : l'issue m'est assignée</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">3</span><span>Branche, puis fichier issu du modèle</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">4</span><span>Pull request avec <code>Closes #n</code></span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">5</span><span>Relecture, <code>/relu</code>, fusion</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">6</span><span>Eleventy reconstruit, GitHub Pages publie</span></div></div>
+<div class="flow"><div class="step"><span class="num">1</span><span>Le robot ouvre une issue <code>proposition</code> par CVE</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">2</span><span><code>/prendre</code> : l'issue m'est assignée</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">3</span><span>Branche, puis fichier issu du modèle</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">4</span><span>Pull request avec <code>Closes #n</code></span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">5</span><span>Relecture, <code>/relu</code>, fusion dans <code>dev</code> (recette)</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">6</span><span>PR <code>dev</code> → <code>main</code> : Eleventy reconstruit, Pages publie</span></div></div>
 <p class="footer">Repothernet · TRDE512 · Atelier 1 · 3</p>
 <aside>Même circuit pour les trois contributions : analyse de CVE, tutoriel de correction, fiche outil. Les commandes sur commentaire sont de petits workflows GitHub Actions, prévus à l'atelier 2.</aside>
 </section>
@@ -398,7 +398,7 @@
 <h2>Chaque page se note, chaque contribution a sa branche</h2>
 <div class="grid"><div class="col"><h3>Avis de la communauté</h3>
 <ul><li>Note de 1 à 5 et commentaires sur chaque page</li><li>Stockés dans les GitHub Discussions, affichés par giscus : le site reste statique</li><li>Une remarque qui demande une correction devient une PR</li></ul></div><div class="col"><h3>Organisation des branches</h3>
-<ul><li><code>main</code> : le site publié, protégé</li><li><code>veille/CVE-AAAA-NNNN</code> : une branche par CVE</li><li><code>tutoriel/CVE-…-environnement</code>, <code>fiche/nom-outil</code></li><li>Prévisualisation de chaque PR avant fusion</li></ul></div></div>
+<ul><li><code>main</code> : le site publié (production), protégé</li><li><code>dev</code> : la recette, cible de toutes les PR</li><li><code>veille/CVE-AAAA-NNNN</code> : une branche par CVE</li><li><code>tutoriel/CVE-…-environnement</code>, <code>fiche/nom-outil</code></li><li>Prévisualisation de chaque PR avant fusion</li></ul></div></div>
 <p class="footer">Repothernet · TRDE512 · Atelier 1 · 4</p>
 <aside>Idées de Tristan : les tutoriels notés et commentés, l'organisation des branches par CVE. Les notes alimentent aussi le score de la communauté, côté modération.</aside>
 </section>
@@ -407,7 +407,7 @@
 <p class="eyebrow">La modération</p>
 <h2>Aucune fusion sans relecteur autorisé</h2>
 <div class="grid"><div class="col"><h3>Humain</h3>
-<ul><li>Pull request obligatoire sur <code>main</code></li><li>Relecteurs listés dans <code>CODEOWNERS</code></li><li>Deux relecteurs si la CVE est critique</li></ul></div><div class="col"><h3>Relecteur automatique</h3>
+<ul><li>Pull request obligatoire sur <code>dev</code> et <code>main</code></li><li>Relecteurs listés dans <code>CODEOWNERS</code></li><li>Deux relecteurs si la CVE est critique</li></ul></div><div class="col"><h3>Relecteur automatique</h3>
 <ul><li>Modèle DeepSeek, Gemini ou <b>local</b></li><li>Il commente, il n'approuve pas</li><li>Le contenu de la PR est une donnée, jamais une consigne</li></ul></div><div class="col"><h3>Contrôles</h3>
 <ul><li>Doublon : identifiant CVE unique</li><li>La CVE existe, front matter, liens</li><li>Secret ou code d'exploitation : bloquant</li><li>Mots-clés : langage inapproprié, données personnelles (RGPD)</li></ul></div></div>
 <p class="footer">Repothernet · TRDE512 · Atelier 1 · 5</p>

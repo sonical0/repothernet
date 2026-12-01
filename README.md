@@ -37,23 +37,24 @@ La maquette est une page HTML statique : [`docs/maquette/index.html`](docs/maque
 
 ## Processus de contribution
 
-Trois types de contributions : l'**analyse d'une CVE**, le **tutoriel de correction** qui la complète, et la **fiche outil**. Dans tous les cas, on ne modifie jamais `main` directement : tout passe par une branche et une *pull request* (PR).
+Trois types de contributions : l'**analyse d'une CVE**, le **tutoriel de correction** qui la complète, et la **fiche outil**. Dans tous les cas, on ne modifie jamais `main` ni `dev` directement : tout passe par une branche et une *pull request* (PR).
 
 ### Veille CVE commentée
 
 1. **Sujet** : le robot a ouvert une issue `proposition` pour une CVE. On la choisit dans la liste des issues ouvertes.
 2. **Prise en charge** : on commente `/prendre` sur l'issue. Un workflow nous l'assigne, ce qui évite que deux personnes écrivent sur le même sujet.
-3. **Branche** : `veille/CVE-AAAA-NNNN` (après avoir vérifié qu'aucune analyse ni PR n'existe déjà pour cet identifiant) depuis `main`.
+3. **Branche** : `veille/CVE-AAAA-NNNN` (après avoir vérifié qu'aucune analyse ni PR n'existe déjà pour cet identifiant) depuis `dev`.
 4. **Rédaction** : on copie `modeles/veille-cve.md` vers `veille/CVE-AAAA-NNNN.md` et on le remplit (résumé, produits touchés, exploitation, détection, correction).
 5. **PR** : on l'ouvre avec le modèle de PR et la mention `Closes #n`, qui ferme l'issue à la fusion.
 6. **Contrôles automatiques** : front matter, nom du fichier, liens, existence de la CVE (voir « Modération »).
 7. **Relecture** : un relecteur commente `/relu` quand il valide, ce qui ajoute le label `relu`. Il peut demander des corrections dans la PR.
-8. **Fusion** : après validation, la PR est fusionnée dans `main`. Eleventy reconstruit le site et GitHub Pages le publie.
+8. **Fusion** : après validation, la PR est fusionnée dans `dev` et la contribution apparaît sur le site de recette.
+9. **Publication** : régulièrement, un modérateur ouvre une PR de publication de `dev` vers `main`. À sa fusion, Eleventy reconstruit le site et GitHub Pages le publie.
 
 ### Fiche outil
 
 1. **Idée** : on ouvre une issue « Proposer une fiche outil », ou on prend une issue existante avec `/prendre`.
-2. **Branche** : `fiche/nom-outil` depuis `main`.
+2. **Branche** : `fiche/nom-outil` depuis `dev`.
 3. **Rédaction** : on copie `modeles/fiche-outil.md` vers `fiches/nom-outil.md` (usage, commandes clés, pièges).
 4. **PR, contrôles, relecture, fusion** : comme pour la veille CVE.
 
@@ -61,7 +62,7 @@ Trois types de contributions : l'**analyse d'une CVE**, le **tutoriel de correct
 
 Une fois l'analyse d'une CVE publiée, chacun peut proposer un tutoriel pas à pas pour corriger ou contourner la vulnérabilité dans un environnement précis (Windows Server, Debian, pare-feu…). Plusieurs tutoriels peuvent exister pour une même CVE : un par environnement.
 
-1. **Branche** : `tutoriel/CVE-AAAA-NNNN-environnement` depuis `main`.
+1. **Branche** : `tutoriel/CVE-AAAA-NNNN-environnement` depuis `dev`.
 2. **Rédaction** : on copie `modeles/tutoriel-correction.md` vers `tutoriels/CVE-AAAA-NNNN-environnement.md` (prérequis, étapes, vérification, retour arrière).
 3. **PR, contrôles, relecture, fusion** : comme pour la veille CVE. Le tutoriel s'affiche sous l'analyse de sa CVE.
 
@@ -73,12 +74,13 @@ Chaque page publiée (analyse, tutoriel, fiche) peut être **notée de 1 à 5 et
 
 | Branche | Rôle |
 |---|---|
-| `main` | Le site publié (environnement de production). Protégée : on n'y entre que par une PR relue |
-| `veille/CVE-AAAA-NNNN` | Une branche par CVE analysée ; l'identifiant évite les doublons |
+| `main` | Le site publié (environnement de production). Protégée : on n'y entre que par une PR de publication depuis `dev` |
+| `dev` | L'intégration (environnement de recette) : toutes les contributions y arrivent par PR relue. Branche par défaut du dépôt, pour que les PR la visent d'office et que `Closes #n` ferme l'issue dès la fusion |
+| `veille/CVE-AAAA-NNNN` | Une branche par CVE, créée depuis `dev` analysée ; l'identifiant évite les doublons |
 | `tutoriel/CVE-AAAA-NNNN-environnement` | Une branche par tutoriel, rattachée à sa CVE |
 | `fiche/nom-outil` | Une branche par fiche outil |
 
-Chaque PR peut être publiée dans un environnement de **prévisualisation** (un aperçu du site avec la contribution) pour que le relecteur voie le rendu avant la fusion.
+Le cycle : `branche de contribution` → PR → `dev` (recette) → PR de publication → `main` (production). Chaque PR peut aussi être publiée dans un environnement de **prévisualisation** (un aperçu du site avec la contribution) pour que le relecteur voie le rendu avant la fusion.
 
 ### Commandes sur les issues et les PR
 
@@ -101,7 +103,7 @@ Principe : **aucune contribution n'est fusionnée sans au moins un relecteur aut
 
 | # | Famille | Option | Valeur / gain de temps | Faisabilité | Piste technique |
 |---|---|---|---|---|---|
-| 1 | Sécurisation | **Relecture obligatoire avant fusion** par un relecteur autorisé | Aucun contenu publié sans regard tiers ; c'est la base de la confiance | ★ | Protection de la branche `main` : PR obligatoire, 1 approbation minimum, pas de contournement, même pour les administrateurs |
+| 1 | Sécurisation | **Relecture obligatoire avant fusion** par un relecteur autorisé | Aucun contenu publié sans regard tiers ; c'est la base de la confiance | ★ | Protection des branches `main` et `dev` : PR obligatoire, 1 approbation minimum, pas de contournement, même pour les administrateurs |
 | 2 | Sécurisation | **Liste des relecteurs autorisés** | Seules les personnes de confiance peuvent valider | ★ | Fichier `CODEOWNERS` + option « review from Code Owners » ; l'équipe `relecteurs` en lecture seule sur les secrets |
 | 3 | Présélection | **Relecteur automatique (modèle de langage)** | Premier avis en quelques minutes, 24 h/24, sans mobiliser un humain | ★★ | Workflow Actions sur la PR : envoie le fichier et une grille de relecture (voir ci-dessous) à l'API DeepSeek ou Gemini, poste le résultat en commentaire et en *check* |
 | 4 | Sécurisation | **Contrôles automatiques bloquants** | Évite les allers-retours sur les erreurs mécaniques | ★ | Workflow : front matter complet (script Node sans dépendance), nom de fichier `CVE-AAAA-NNNN.md`, fichiers modifiés limités à `veille/`, `tutoriels/` ou `fiches/` |

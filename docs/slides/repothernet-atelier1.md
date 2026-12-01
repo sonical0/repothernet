@@ -45,8 +45,8 @@ Note: Pourquoi Git : historique, relecture avant publication, attribution des au
 - `/prendre` : l'issue m'est assignée
 - Branche, puis fichier issu du modèle
 - Pull request avec `Closes #n`
-- Relecture, `/relu`, fusion
-- Eleventy reconstruit, GitHub Pages publie
+- Relecture, `/relu`, fusion dans `dev` (recette)
+- PR `dev` → `main` : Eleventy reconstruit, Pages publie
 :::
 
 Note: Même circuit pour les trois contributions : analyse de CVE, tutoriel de correction, fiche outil. Les commandes sur commentaire sont de petits workflows GitHub Actions, prévus à l'atelier 2.
@@ -63,7 +63,8 @@ Note: Même circuit pour les trois contributions : analyse de CVE, tutoriel de c
 - Une remarque qui demande une correction devient une PR
 +++
 ### Organisation des branches
-- `main` : le site publié, protégé
+- `main` : le site publié (production), protégé
+- `dev` : la recette, cible de toutes les PR
 - `veille/CVE-AAAA-NNNN` : une branche par CVE
 - `tutoriel/CVE-…-environnement`, `fiche/nom-outil`
 - Prévisualisation de chaque PR avant fusion
@@ -78,7 +79,7 @@ Note: Idées de Tristan : les tutoriels notés et commentés, l'organisation des
 
 ::: cols
 ### Humain
-- Pull request obligatoire sur `main`
+- Pull request obligatoire sur `dev` et `main`
 - Relecteurs listés dans `CODEOWNERS`
 - Deux relecteurs si la CVE est critique
 +++
