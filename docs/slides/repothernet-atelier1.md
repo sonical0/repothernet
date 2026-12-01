@@ -25,6 +25,7 @@ Note: Présenter l'équipe et annoncer le plan : le sujet, le processus de contr
 
 ::: cols
 - **Veille CVE commentée** : le retour d'un praticien sur une vulnérabilité
+- **Tutoriels de correction** : corriger une CVE pas à pas, un par environnement
 - **Fiches outils** : nmap, Wireshark… commandes clés et pièges
 - Aucun compte, aucune base de données : un fichier Markdown par contribution
 - Public : analystes SOC, pentesteurs, administrateurs, RSSI
@@ -48,7 +49,27 @@ Note: Pourquoi Git : historique, relecture avant publication, attribution des au
 - Eleventy reconstruit, GitHub Pages publie
 :::
 
-Note: Un processus pour la veille CVE, un pour les fiches outils. Les commandes sur commentaire sont de petits workflows GitHub Actions, prévus à l'atelier 2.
+Note: Même circuit pour les trois contributions : analyse de CVE, tutoriel de correction, fiche outil. Les commandes sur commentaire sont de petits workflows GitHub Actions, prévus à l'atelier 2.
+
+---
+
+^ La communauté et les branches
+## Chaque page se note, chaque contribution a sa branche
+
+::: cols
+### Avis de la communauté
+- Note de 1 à 5 et commentaires sur chaque page
+- Stockés dans les GitHub Discussions, affichés par giscus : le site reste statique
+- Une remarque qui demande une correction devient une PR
++++
+### Organisation des branches
+- `main` : le site publié, protégé
+- `veille/CVE-AAAA-NNNN` : une branche par CVE
+- `tutoriel/CVE-…-environnement`, `fiche/nom-outil`
+- Prévisualisation de chaque PR avant fusion
+:::
+
+Note: Idées de Tristan : les tutoriels notés et commentés, l'organisation des branches par CVE. Les notes alimentent aussi le score de la communauté, côté modération.
 
 ---
 
@@ -70,9 +91,10 @@ Note: Un processus pour la veille CVE, un pour les fiches outils. Les commandes 
 - Doublon : identifiant CVE unique
 - La CVE existe, front matter, liens
 - Secret ou code d'exploitation : bloquant
+- Mots-clés : langage inapproprié, données personnelles (RGPD)
 :::
 
-Note: 12 options classées par priorité dans le README. Le modèle local évite quotas et envoi à un tiers, mais demande un runner auto-hébergé. Les prétraitements non retenus seront justifiés à l'atelier 2.
+Note: 15 options classées par priorité dans le README, dont le classement par environnement et le score de la communauté (notes et commentaires). Le modèle local évite quotas et envoi à un tiers, mais demande un runner auto-hébergé. Les prétraitements non retenus seront justifiés à l'atelier 2.
 
 ---
 
