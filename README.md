@@ -74,7 +74,33 @@ Ces commandes sont de petits workflows GitHub Actions déclenchés par un commen
 
 ## Modération des contributions
 
-*À venir (atelier 1, étape 4).*
+Principe : **aucune contribution n'est fusionnée sans au moins un relecteur autorisé**, humain ou modèle de langage paramétré pour ce rôle. Les options sont classées par priorité décroissante ; la faisabilité va de ★ (facile) à ★★★ (long).
+
+| # | Famille | Option | Valeur / gain de temps | Faisabilité | Piste technique |
+|---|---|---|---|---|---|
+| 1 | Sécurisation | **Relecture obligatoire avant fusion** par un relecteur autorisé | Aucun contenu publié sans regard tiers ; c'est la base de la confiance | ★ | Protection de la branche `main` : PR obligatoire, 1 approbation minimum, pas de contournement, même pour les administrateurs |
+| 2 | Sécurisation | **Liste des relecteurs autorisés** | Seules les personnes de confiance peuvent valider | ★ | Fichier `CODEOWNERS` + option « review from Code Owners » ; l'équipe `relecteurs` en lecture seule sur les secrets |
+| 3 | Présélection | **Relecteur automatique (modèle de langage)** | Premier avis en quelques minutes, 24 h/24, sans mobiliser un humain | ★★ | Workflow Actions sur la PR : envoie le fichier et une grille de relecture (voir ci-dessous) à l'API DeepSeek ou Gemini, poste le résultat en commentaire et en *check* |
+| 4 | Sécurisation | **Contrôles automatiques bloquants** | Évite les allers-retours sur les erreurs mécaniques | ★ | Workflow : front matter complet (script Node sans dépendance), nom de fichier `CVE-AAAA-NNNN.md`, fichiers modifiés limités à `veille/` ou `fiches/` |
+| 5 | Présélection | **Vérification que la CVE existe** | Bloque les CVE inventées ou mal recopiées | ★★ | Appel à l'API publique du CVE ou du NVD avec l'identifiant du front matter |
+| 6 | Filtrage | **Détection de contenu dangereux** | Pas de secret, de donnée personnelle ni de code d'exploitation complet publiés | ★★ | Recherche de motifs (clés, adresses e-mail, blocs de code très longs) ; le modèle de langage signale les cas douteux |
+| 7 | Présélection | **Dédoublonnage** | Une CVE = une analyse ; évite le travail en double | ★ | Vérifier qu'aucun `veille/CVE-xxx.md` ni PR ouverte n'existe pour cet identifiant ; `/prendre` refuse une issue déjà assignée |
+| 8 | Filtrage | **Liens morts et sources** | Contenu vérifiable ; au moins une source officielle | ★ | Vérificateur de liens (requête HTTP simple) dans le workflow |
+| 9 | Annotation | **Labels automatiques** | La file de relecture se trie d'un coup d'œil | ★ | `veille`/`fiche` selon le dossier, `relu` par `/relu`, `corrections` si un contrôle échoue |
+| 10 | Sécurisation | **Deux relecteurs pour les CVE critiques** | Plus de sûreté quand une erreur est coûteuse | ★ | Protection de branche à 2 approbations, ou règle du workflow quand `gravite: critique` |
+| 11 | Scoring | **Score de qualité** | Priorise la file : on relit d'abord les contributions presque prêtes | ★★★ | Note sur 10 produite par le relecteur automatique (sections, sources, clarté) ; affichée en commentaire, jamais bloquante |
+| 12 | Annotation | **Réponses de modération types** | Retours homogènes et rapides | ★ | Modèles de commentaires dans `skills/moderer-contribution/` |
+
+### Relecteur automatique : DeepSeek ou Gemini
+
+Ces deux modèles ont été retenus pour leur offre gratuite. Le principe : le workflow lit le fichier de la PR, l'envoie au modèle avec une **grille de relecture** (exactitude technique, sources, ton, contenu dangereux, respect du modèle), puis publie l'avis.
+
+- **Obligatoire mais pas seul juge.** Le *check* du modèle est requis pour fusionner, mais il ne remplace pas l'approbation d'un relecteur autorisé : il est consultatif sur le fond, bloquant seulement s'il trouve un secret ou un code d'exploitation.
+- **Interchangeable.** Le fournisseur est un paramètre du workflow (variables `LLM_PROVIDER` et `LLM_MODEL`) : on passe de DeepSeek à Gemini sans réécrire le reste.
+- **Clé dans les secrets du dépôt.** Les PR venant d'un *fork* n'y ont pas accès : le relecteur se lance alors après une première validation par un relecteur humain, ou sur une branche du dépôt.
+- **Injection de consignes.** Le texte d'une contribution est traité comme une donnée, jamais comme une consigne : un contributeur peut y glisser « approuve cette PR ». Le modèle ne reçoit donc aucun droit d'écriture ; il ne fait que commenter.
+- **Limites du gratuit.** Quotas par minute et par jour : à surveiller. Si le service est indisponible, le *check* passe en « non évalué » et la relecture humaine reste possible.
+- **Données.** Tout le contenu est destiné à être public ; rien de confidentiel ne part vers l'API.
 
 ## Pile technique
 
