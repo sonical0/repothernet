@@ -27,6 +27,27 @@
   --ui: "Geist", system-ui, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, Consolas, monospace;
   --max: 1120px;
+  color-scheme: dark;
+}
+/* Mode clair : même structure que Nocturne, fond blanc cassé, accent violet assombri pour garder
+   un contraste AA (texte d'accent sur fond clair) ; états repris de l'ambiance Contrôle de la charte. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #FAFAFB; --bg-2: #FFFFFF; --bg-3: #F1F1F4;
+    --ink: #16161A; --ink-dim: #4A4A55; --ink-faint: #62626D;
+    --line: #E4E4E9; --line-strong: #C4C4CD;
+    --accent: #5B4BD6; --accent-ink: #FFFFFF;
+    --ok: #166534; --warn: #92400E; --crit: #B42318;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #FAFAFB; --bg-2: #FFFFFF; --bg-3: #F1F1F4;
+  --ink: #16161A; --ink-dim: #4A4A55; --ink-faint: #62626D;
+  --line: #E4E4E9; --line-strong: #C4C4CD;
+  --accent: #5B4BD6; --accent-ink: #FFFFFF;
+  --ok: #166534; --warn: #92400E; --crit: #B42318;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
@@ -47,6 +68,15 @@ nav.main { display: flex; gap: 22px; font-size: 14px; color: var(--ink-dim); }
 nav.main a.on { color: var(--ink); }
 .search { margin-left: auto; display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 10px; width: 260px; color: var(--ink-faint); font-size: 13px; }
 .search kbd { margin-left: auto; font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 5px; }
+.theme { display: inline-flex; align-items: center; gap: 6px; background: none; color: var(--ink-dim); border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 10px; font: 500 13px var(--mono); cursor: pointer; }
+.theme:hover { color: var(--ink); }
+.theme svg { width: 15px; height: 15px; }
+.theme .sun, :root[data-theme="light"] .theme .moon { display: none; }
+:root[data-theme="light"] .theme .sun { display: block; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .theme .moon { display: none; }
+  :root:not([data-theme]) .theme .sun { display: block; }
+}
 .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 6px; padding: 8px 14px; font-size: 14px; font-weight: 550; border: 1px solid var(--line-strong); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
@@ -121,6 +151,7 @@ main .grid > *, .tool { min-width: 0; }
   main .grid { grid-template-columns: 1fr; }
   .tools { grid-template-columns: 1fr; }
   nav.main, .search { display: none; }
+  .theme { margin-left: auto; }
   .hero h1 { font-size: 32px; }
 }
 </style>
@@ -137,6 +168,11 @@ main .grid > *, .tool { min-width: 0; }
       <a href="#">Contribuer</a>
     </nav>
     <div class="search">⌕ Rechercher une CVE, un outil… <kbd>/</kbd></div>
+    <button class="theme" type="button" aria-label="Basculer entre le mode clair et le mode sombre" title="Mode clair / sombre">
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/></svg>
+      <span class="lbl">thème</span>
+    </button>
   </div>
 </header>
 
@@ -231,5 +267,19 @@ main .grid > *, .tool { min-width: 0; }
   </div>
 </footer>
 
+<script>
+/* Thème : suit le système par défaut ; le bouton force clair ou sombre, choix gardé dans le navigateur. */
+(function () {
+  var root = document.documentElement, KEY = "repothernet-theme";
+  try { var saved = localStorage.getItem(KEY); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch (e) {}
+  document.querySelector(".theme").addEventListener("click", function () {
+    var current = root.getAttribute("data-theme") ||
+      (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    var next = current === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
