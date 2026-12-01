@@ -37,7 +37,40 @@ La maquette est une page HTML statique : [`docs/maquette/index.html`](docs/maque
 
 ## Processus de contribution
 
-*À venir (atelier 1, étape 3).*
+Dans les deux cas, on ne modifie jamais `main` directement : tout passe par une branche et une *pull request* (PR).
+
+### Veille CVE commentée
+
+1. **Sujet** : le robot a ouvert une issue `proposition` pour une CVE. On la choisit dans la liste des issues ouvertes.
+2. **Prise en charge** : on commente `/prendre` sur l'issue. Un workflow nous l'assigne, ce qui évite que deux personnes écrivent sur le même sujet.
+3. **Branche** : `veille/CVE-AAAA-NNNN` depuis `main`.
+4. **Rédaction** : on copie `modeles/veille-cve.md` vers `veille/CVE-AAAA-NNNN.md` et on le remplit (résumé, produits touchés, exploitation, détection, correction).
+5. **PR** : on l'ouvre avec le modèle de PR et la mention `Closes #n`, qui ferme l'issue à la fusion.
+6. **Contrôles automatiques** : front matter, nom du fichier, liens, existence de la CVE (voir « Modération »).
+7. **Relecture** : un relecteur commente `/relu` quand il valide, ce qui ajoute le label `relu`. Il peut demander des corrections dans la PR.
+8. **Fusion** : après validation, la PR est fusionnée dans `main`. Eleventy reconstruit le site et GitHub Pages le publie.
+
+### Fiche outil
+
+1. **Idée** : on ouvre une issue « Proposer une fiche outil », ou on prend une issue existante avec `/prendre`.
+2. **Branche** : `fiche/nom-outil` depuis `main`.
+3. **Rédaction** : on copie `modeles/fiche-outil.md` vers `fiches/nom-outil.md` (usage, commandes clés, pièges).
+4. **PR, contrôles, relecture, fusion** : comme pour la veille CVE.
+
+### Commandes sur les issues et les PR
+
+| Commande | Où | Effet |
+|---|---|---|
+| `/prendre` | issue | assigne l'issue à l'auteur du commentaire (refusé si elle est déjà prise) |
+| `/relu` | PR | ajoute le label `relu` ; réservé aux relecteurs |
+
+Ces commandes sont de petits workflows GitHub Actions déclenchés par un commentaire ; ils seront mis en place avec l'intégration continue (atelier 2).
+
+### Modèles fournis
+
+- `modeles/veille-cve.md` et `modeles/fiche-outil.md` : squelettes des contenus ;
+- `.github/ISSUE_TEMPLATE/` : sujet proposé (CVE) et proposition de fiche outil ;
+- `.github/pull_request_template.md` : liste de contrôle du contributeur.
 
 ## Modération des contributions
 

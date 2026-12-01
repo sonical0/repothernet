@@ -18,12 +18,12 @@ Site communautaire statique francophone de cybersécurité, contributions par Gi
 README : concept, public, « Pourquoi Git ? », maquette (docs/maquette/index.html, modes sombre/clair,
 captures docs/maquette.png et maquette-clair.png), pile technique, crédits. doc/ (consignes) est ignoré.
 
+## Fait sur la branche atelier1-etape3
+Étape 3 : section README « Processus de contribution », modeles/, .github/ISSUE_TEMPLATE/, pull_request_template.md.
+(Tristan n'avait rien poussé sur origin au moment du pull ; vérifier avant fusion.)
+
 ## À faire — atelier 1 (rendu avant le 14/12, dépôt public)
-1. Étape 3 — section « Processus de contribution » du README : le ou les processus détaillés
-   (issue proposition → PR), un pour la veille CVE et un pour les fiches outils ; envisager des
-   commandes GitOps (ex. commentaire `/prendre` sur une issue qui assigne, `/relu` qui ajoute un label).
-   Ajouter les modèles : `modeles/veille-cve.md`, `modeles/fiche-outil.md`, `.github/ISSUE_TEMPLATE/`,
-   `.github/pull_request_template.md`.
+1. ~~Étape 3~~ faite (voir ci-dessus).
 2. Étape 4 — section « Modération des contributions » : toutes les options (sécurisation, présélection,
    annotation, scoring, filtrage) par priorité décroissante, chacune avec description, valeur ou gain
    de temps, faisabilité et piste technique (ex. lint du front matter, vérif que la CVE existe,
