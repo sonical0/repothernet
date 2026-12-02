@@ -1,0 +1,47 @@
+---
+layout: layouts/base.njk
+---
+{%- set tutos = collections.tutoriels | pourCve(cve) -%}
+<div class="wrap doc">
+  <article>
+    <div class="crumbs"><a href="/veille/">Veille CVE</a> / {{ cve }}</div>
+    <h1>{{ titre }}</h1>
+    <div class="meta">
+      <span class="rub">{{ rubrique }}</span>
+      <span class="cve">{{ cve }}</span>
+      <span class="sev {{ gravite | classeGravite }}">{{ gravite }}</span>
+      {% if exploitee == "oui" %}<span class="tag exp">exploitée</span>{% endif %}
+      {% set liste = domaines %}{% include "partials/domaines.njk" %}
+      <span>par @{{ auteur }} · <time datetime="{{ page.date | dateIso }}">{{ page.date | dateFr }}</time> · {{ content | lecture }} min</span>
+    </div>
+    <div class="prose">
+{{ content | safe }}
+    </div>
+  </article>
+
+  <aside>
+    <section class="facts">
+      <h2>En bref</h2>
+      <dl>
+        <dt>Identifiant</dt><dd><a href="https://www.cve.org/CVERecord?id={{ cve }}" rel="noopener">{{ cve }}</a></dd>
+        <dt>Gravité</dt><dd>{{ gravite }}</dd>
+        <dt>Exploitée dans la nature</dt><dd>{{ exploitee }}</dd>
+        <dt>Environnement</dt><dd>{{ environnement }}</dd>
+        {% if produits %}<dt>Produits touchés</dt><dd>{{ produits | join(", ") }}</dd>{% endif %}
+        {% if domaines %}<dt>Domaines</dt><dd>{% set liste = domaines %}{% include "partials/domaines.njk" %}</dd>{% endif %}
+        {% include "partials/sources.njk" %}
+      </dl>
+    </section>
+
+    <section class="facts">
+      <h2>Tutoriels de correction</h2>
+      {% for t in tutos %}
+      <a class="linked" href="{{ t.url }}">{{ t.data.titre }}<span class="src">{{ t.data.environnement }} · testé sur {{ t.data.teste_sur }}</span></a>
+      {% else %}
+      <p class="sub" style="padding:0 16px">Aucun tutoriel pour l'instant.</p>
+      {% endfor %}
+      <a class="linked" href="/contribuer/">Écrire un tutoriel pour votre environnement →</a>
+      {% include "partials/modifier.njk" %}
+    </section>
+  </aside>
+</div>

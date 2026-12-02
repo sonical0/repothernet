@@ -1,0 +1,6 @@
+{
+  "nom": "repothernet",
+  "description": "Veille et pratique en cybersécurité, par la communauté : analyses de CVE, tutoriels de correction et fiches outils.",
+  "depot": "https://github.com/sonical0/repothernet",
+  "branche": "dev"
+}

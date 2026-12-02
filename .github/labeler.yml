@@ -1,0 +1,10 @@
+# Labels posés automatiquement selon les fichiers modifiés par la PR (README, « Modération », option 10).
+veille:
+  - changed-files:
+      - any-glob-to-any-file: "veille/**"
+tutoriel:
+  - changed-files:
+      - any-glob-to-any-file: "tutoriels/**"
+fiche:
+  - changed-files:
+      - any-glob-to-any-file: "fiches/**"

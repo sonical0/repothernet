@@ -1,0 +1,13 @@
+# Mots signalés par les contrôles automatiques (README, « Modération », option 7).
+# Un mot ou une expression par ligne, sans tenir compte de la casse. Un mot trouvé donne un
+# avertissement au relecteur : jamais de refus ni de suppression automatique.
+# Les modérateurs complètent cette liste par pull request.
+connard
+connasse
+abruti
+débile
+enculé
+putain
+merde
+salope
+nique

@@ -1,0 +1,80 @@
+# Commandes tapées en commentaire (README, « Commandes sur les issues et les PR ») :
+#   /prendre  sur une issue : l'assigne à l'auteur du commentaire, refusé si elle est déjà prise
+#   /relu     sur une PR    : ajoute le label « relu », réservé aux collaborateurs du dépôt
+#
+# Sécurité : le texte du commentaire n'est jamais copié dans une commande shell (il pourrait contenir
+# « $(...) ») ; il n'est lu que par startsWith() dans les conditions « if ». Les valeurs utiles
+# (auteur, numéro) passent par des variables d'environnement. Un workflow issue_comment s'exécute
+# toujours depuis la branche par défaut : un contributeur ne peut pas le modifier par sa PR.
+name: Commandes en commentaire
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  prendre:
+    if: ${{ !github.event.issue.pull_request && startsWith(github.event.comment.body, '/prendre') }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMERO: ${{ github.event.issue.number }}
+      AUTEUR: ${{ github.event.comment.user.login }}
+      COMMENTAIRE: ${{ github.event.comment.id }}
+    steps:
+      - name: Assigner l'issue à l'auteur du commentaire
+        run: |
+          repondre() { gh issue comment "$NUMERO" --body "$1"; }
+          etat=$(gh api "repos/$GH_REPO/issues/$NUMERO" --jq '.state')
+          assignes=$(gh api "repos/$GH_REPO/issues/$NUMERO" --jq '[.assignees[].login] | join(", ")')
+
+          if [ "$etat" != "open" ]; then
+            repondre "@$AUTEUR cette issue est fermée : choisissez un sujet ouvert dans les issues \`proposition\`."
+          elif [ -n "$assignes" ]; then
+            if [ "$assignes" = "$AUTEUR" ]; then
+              repondre "@$AUTEUR ce sujet vous est déjà assigné."
+            else
+              repondre "@$AUTEUR ce sujet est déjà pris par @$assignes. Choisissez-en un autre, ou proposez-lui votre aide en commentaire."
+            fi
+          else
+            # GitHub ignore sans erreur une personne qu'il ne peut pas assigner : on relit le résultat.
+            gh api "repos/$GH_REPO/issues/$NUMERO/assignees" -f "assignees[]=$AUTEUR" --silent
+            if gh api "repos/$GH_REPO/issues/$NUMERO" --jq '.assignees[].login' | grep -qx "$AUTEUR"; then
+              gh api "repos/$GH_REPO/issues/comments/$COMMENTAIRE/reactions" -f content=+1 --silent
+              repondre "@$AUTEUR le sujet est à vous. Créez votre branche depuis \`dev\` et ouvrez la PR avec \`Closes #$NUMERO\`."
+            else
+              repondre "@$AUTEUR l'assignation a échoué : un modérateur va vous l'attribuer."
+              exit 1
+            fi
+          fi
+
+  relu:
+    if: ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, '/relu') }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMERO: ${{ github.event.issue.number }}
+      AUTEUR: ${{ github.event.comment.user.login }}
+      AUTEUR_PR: ${{ github.event.issue.user.login }}
+      ROLE: ${{ github.event.comment.author_association }}
+      COMMENTAIRE: ${{ github.event.comment.id }}
+    steps:
+      - name: Ajouter le label « relu »
+        run: |
+          repondre() { gh pr comment "$NUMERO" --body "$1"; }
+          case "$ROLE" in
+            OWNER|MEMBER|COLLABORATOR) ;;
+            *) repondre "@$AUTEUR merci pour votre relecture ! La commande \`/relu\` est réservée aux relecteurs du dépôt : vos remarques en commentaire restent les bienvenues."; exit 0 ;;
+          esac
+          if [ "$AUTEUR" = "$AUTEUR_PR" ]; then
+            repondre "@$AUTEUR on ne relit pas sa propre contribution : un autre relecteur doit valider."
+            exit 0
+          fi
+          gh api "repos/$GH_REPO/issues/$NUMERO/labels" -f "labels[]=relu" --silent
+          gh api "repos/$GH_REPO/issues/comments/$COMMENTAIRE/reactions" -f content=+1 --silent

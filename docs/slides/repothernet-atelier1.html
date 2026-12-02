@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="TOOLS/deck.mjs">
-<meta name="deck-duration" content="8">
+<meta name="deck-duration" content="10">
 <meta name="deck-template" content="a89a588be5">
-<title>Repothernet — Atelier 1</title>
+<title>Repothernet — Ateliers 1 et 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link id="deck-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700&amp;display=swap">
 <!-- Thème du deck : seul bloc à retoucher pour changer l'allure (ou touche T dans la page). -->
@@ -371,17 +371,17 @@
 <body>
 <div id="stage">
 <section class="slide cover dark">
-<p class="eyebrow">TRDE512 · Intégration continue · Atelier 1</p>
+<p class="eyebrow">TRDE512 · Intégration continue · Ateliers 1 et 2</p>
 <h1>Repothernet<br>la veille cyber par pull request</h1>
 <p class="lead">Alexandre AS · Tristan TD</p>
-<aside>Présenter l'équipe et annoncer le plan : le sujet, le processus de contribution, la modération.</aside>
+<aside>Présenter l'équipe et annoncer le plan : le sujet, le processus de contribution, la modération, puis le site généré, le pipeline, les prétraitements et les difficultés.</aside>
 </section>
 
 <section class="slide">
 <p class="eyebrow">Le sujet</p>
 <h2>Un site statique de veille cyber, par la communauté</h2>
 <div class="grid"><div class="col"><ul><li><b>Veille CVE commentée</b> : le retour d'un praticien sur une vulnérabilité</li><li><b>Tutoriels de correction</b> : corriger une CVE pas à pas, un par environnement</li><li><b>Fiches outils</b> : nmap, Wireshark… commandes clés et pièges</li><li>Aucun compte, aucune base de données : un fichier Markdown par contribution</li><li>Public : analystes SOC, pentesteurs, administrateurs, RSSI</li></ul></div><div class="col"><img class="pic" src="maquette-accueil.png" alt="Maquette de la page d'accueil"></div></div>
-<p class="footer">Repothernet · TRDE512 · Atelier 1 · 2</p>
+<p class="footer">Repothernet · TRDE512 · Intégration continue · 2</p>
 <aside>Pourquoi Git : historique, relecture avant publication, attribution des auteurs. Les CVE du CERT-FR ne sont jamais publiées telles quelles, elles servent de sujets proposés.</aside>
 </section>
 
@@ -389,8 +389,8 @@
 <p class="eyebrow">Le processus de contribution</p>
 <h2>Du sujet proposé à la page publiée, tout passe par Git</h2>
 <div class="flow"><div class="step"><span class="num">1</span><span>Le robot ouvre une issue <code>proposition</code> par CVE</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">2</span><span><code>/prendre</code> : l'issue m'est assignée</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">3</span><span>Branche, puis fichier issu du modèle</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">4</span><span>Pull request avec <code>Closes #n</code></span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">5</span><span>Relecture, <code>/relu</code>, fusion dans <code>dev</code> (recette)</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">6</span><span>PR <code>dev</code> → <code>main</code> : Eleventy reconstruit, Pages publie</span></div></div>
-<p class="footer">Repothernet · TRDE512 · Atelier 1 · 3</p>
-<aside>Même circuit pour les trois contributions : analyse de CVE, tutoriel de correction, fiche outil. Les commandes sur commentaire sont de petits workflows GitHub Actions, prévus à l'atelier 2.</aside>
+<p class="footer">Repothernet · TRDE512 · Intégration continue · 3</p>
+<aside>Même circuit pour les trois contributions : analyse de CVE, tutoriel de correction, fiche outil. Les commandes sur commentaire sont de petits workflows GitHub Actions : le bot répond en commentaire.</aside>
 </section>
 
 <section class="slide">
@@ -399,7 +399,7 @@
 <div class="grid"><div class="col"><h3>Avis de la communauté</h3>
 <ul><li>Note de 1 à 5 et commentaires sur chaque page</li><li>Stockés dans les GitHub Discussions, affichés par giscus : le site reste statique</li><li>Une remarque qui demande une correction devient une PR</li></ul></div><div class="col"><h3>Organisation des branches</h3>
 <ul><li><code>main</code> : le site publié (production), protégé</li><li><code>dev</code> : la recette, cible de toutes les PR</li><li><code>veille/CVE-AAAA-NNNN</code> : une branche par CVE</li><li><code>tutoriel/CVE-…-environnement</code>, <code>fiche/nom-outil</code></li><li>Prévisualisation de chaque PR avant fusion</li></ul></div></div>
-<p class="footer">Repothernet · TRDE512 · Atelier 1 · 4</p>
+<p class="footer">Repothernet · TRDE512 · Intégration continue · 4</p>
 <aside>Idées de Tristan : les tutoriels notés et commentés, l'organisation des branches par CVE. Les notes alimentent aussi le score de la communauté, côté modération.</aside>
 </section>
 
@@ -410,19 +410,61 @@
 <ul><li>Pull request obligatoire sur <code>dev</code> et <code>main</code></li><li>Relecteurs listés dans <code>CODEOWNERS</code></li><li>Deux relecteurs si la CVE est critique</li></ul></div><div class="col"><h3>Relecteur automatique</h3>
 <ul><li>Modèle DeepSeek, Gemini ou <b>local</b></li><li>Il commente, il n'approuve pas</li><li>Le contenu de la PR est une donnée, jamais une consigne</li></ul></div><div class="col"><h3>Contrôles</h3>
 <ul><li>Doublon : identifiant CVE unique</li><li>La CVE existe, front matter, liens</li><li>Secret ou code d'exploitation : bloquant</li><li>Mots-clés : langage inapproprié, données personnelles (RGPD)</li></ul></div></div>
-<p class="footer">Repothernet · TRDE512 · Atelier 1 · 5</p>
-<aside>15 options classées par priorité dans le README, dont le classement par environnement et le score de la communauté (notes et commentaires). Le modèle local évite quotas et envoi à un tiers, mais demande un runner auto-hébergé. Les prétraitements non retenus seront justifiés à l'atelier 2.</aside>
+<p class="footer">Repothernet · TRDE512 · Intégration continue · 5</p>
+<aside>15 options classées par priorité dans le README, dont le classement par environnement et le score de la communauté (notes et commentaires). Le modèle local évite quotas et envoi à un tiers, mais demande un runner auto-hébergé. Ce qui a été intégré ou non est détaillé deux slides plus loin.</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">Le site généré</p>
+<h2>Eleventy transforme chaque fichier Markdown en page</h2>
+<div class="grid"><div class="col"><ul><li><b>Trois catégories</b> : <code>CVE</code>, <code>Tutoriel</code>, <code>Fiche outil</code>, déduites du dossier</li><li><b>Domaines</b> (Apache, PHP, Linux…) : une page regroupe tout ce qui touche une technologie</li><li>Chaque analyse liste les tutoriels de sa CVE</li><li>Mode clair et sombre, repris de la maquette</li><li><code>npm run serve</code> : le site en local, rechargé à chaque modification</li></ul></div><div class="col"><img class="pic" src="site-accueil.png" alt="Page d'accueil du site généré"></div></div>
+<p class="footer">Repothernet · TRDE512 · Intégration continue · 6</p>
+<aside>Le contenu d'exemple est fictif. Le Markdown des contributions n'est pas interprété comme un gabarit : une contribution ne peut pas exécuter de code pendant la génération. Le préfixe des adresses change entre production et recette (variable PATH_PREFIX).</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">Le pipeline</p>
+<h2>Un push suffit : le site se reconstruit et se publie</h2>
+<div class="flow"><div class="step"><span class="num">1</span><span>PR vers <code>dev</code> : contrôles automatiques</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">2</span><span>Relecture <code>/relu</code>, fusion dans <code>dev</code></span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">3</span><span>Actions : Node 24, <code>npm ci</code>, Eleventy</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">4</span><span>Branche <code>gh-pages</code>, dossier <code>recette/</code></span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">5</span><span>PR <code>dev</code> → <code>main</code> : même circuit, à la racine</span></div></div>
+<p class="footer">Repothernet · TRDE512 · Intégration continue · 7</p>
+<aside>Six workflows : publier (push main/dev, génère et publie), controles (PR de contenu : vérifications et génération à blanc), commandes (/prendre, /relu), robot-cert-fr (chaque matin), etiqueter (labels par dossier), labels (création des labels). Historisation : chaque publication est un commit de gh-pages, on retrouve toute version publiée. Actions épinglées par SHA, droits minimaux par workflow. Deux autres workflows : étiquetage des PR par dossier, création des labels.</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">Les prétraitements</p>
+<h2>Tout ce qui est mécanique est automatisé</h2>
+<div class="grid"><div class="col"><h3>Intégrés</h3>
+<ul><li>Front matter, valeurs, nom de fichier, périmètre</li><li>La CVE existe (cve.org), pas de doublon</li><li>Liens morts, source officielle</li><li>Secrets <b>bloquants</b> ; données personnelles et mots signalés</li><li>Labels automatiques, <code>CODEOWNERS</code></li><li>Robot CERT-FR : 10 sujets par jour</li></ul></div><div class="col"><h3>Non intégrés, et pourquoi</h3>
+<ul><li><b>Relecteur LLM</b> et score de qualité : clé en secret, quotas, PR de fork sans secrets</li><li><b>Deux relecteurs</b> : nous sommes deux, l'auteur ne se relit pas</li><li><b>giscus</b> et score de la communauté : dépôt public et Discussions requis, ★★★</li><li><b>Aperçu par PR</b> : un second hébergeur ; la recette en tient lieu</li></ul></div></div>
+<p class="footer">Repothernet · TRDE512 · Intégration continue · 8</p>
+<aside>Le tableau complet, option par option, est dans le README, section « État au rendu de l'atelier 2 ». La protection des branches est un réglage du dépôt, activé au passage en public.</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">Les difficultés</p>
+<h2>Chaque difficulté a laissé une règle dans le pipeline</h2>
+<table>
+<tr><th>Difficulté</th><th>Solution</th></tr>
+<tr><td>Deux adresses : production et <code>/recette/</code></td><td>préfixe des liens par variable d'environnement</td></tr>
+<tr><td>Publier l'une sans écraser l'autre</td><td>script <code>rsync --delete</code> dans le seul dossier visé</td></tr>
+<tr><td>Un contributeur modifie le contrôle dans sa PR</td><td>le script de <code>dev</code> est remis avant de contrôler</td></tr>
+<tr><td><code>/prendre $(commande)</code> dans un commentaire</td><td>texte jamais passé au shell</td></tr>
+<tr><td>Flux CERT-FR sans identifiants CVE</td><td>lecture du JSON de chaque avis</td></tr>
+<tr><td>Un bulletin cite des centaines de CVE</td><td>10 issues par jour, une CVE par avis</td></tr>
+</table>
+<p class="footer">Repothernet · TRDE512 · Intégration continue · 9</p>
+<aside>Autres points : l'adresse du CERT-FR a changé (cert.ssi.gouv.fr vers cert.cyber.gouv.fr) ; les labels des PR de fork passent par pull_request_target, sans jamais récupérer le code de la PR.</aside>
 </section>
 
 <section class="slide dark">
-<p class="eyebrow">Les skills et la suite</p>
-<h2>Deux skills pour déléguer contribution et modération à une IA</h2>
+<p class="eyebrow">Démo et suite</p>
+<h2>Deux skills, un site en ligne, une communauté à ouvrir</h2>
 <div class="grid"><div class="card"><h3>contribuer-veille-cve</h3>
 <p>Procédure en 9 étapes, règles de gravité, liste de contrôle.</p></div><div class="card"><h3>moderer-contribution</h3>
-<p>Contrôles, grille de relecture, six réponses types.</p></div></div>
-<ul><li><b>Atelier 2</b> : génération Eleventy, workflow, GitHub Pages, prétraitements</li></ul>
-<p class="footer">Repothernet · TRDE512 · Atelier 1 · 6</p>
-<aside>Les skills décrivent les procédures des étapes 3 et 4. Suite : implémenter le pipeline et préparer l'oral du 17/12.</aside>
+<p>Contrôles, grille de relecture, six réponses types.</p></div><div class="card"><h3>Prochaine étape</h3>
+<p>giscus et score de la communauté, relecteur LLM.</p></div></div>
+<p class="footer">Repothernet · TRDE512 · Intégration continue · 10</p>
+<aside>Site : https://sonical0.github.io/repothernet/ (recette : /recette/). Démo : une issue proposée par le robot, /prendre, une PR avec une erreur volontaire (contrôles en échec, label corrections), correction, /relu, fusion, recette mise à jour.</aside>
 </section>
 </div>
 <div id="overlay" role="dialog" aria-label="Page liée"><iframe title="Page liée"></iframe><button id="overlay-close" type="button">✕ Retour aux slides</button></div>
