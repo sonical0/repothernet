@@ -1,0 +1,73 @@
+# Contrôles automatiques des contributions (README, « Modération des contributions », options 4 à 10).
+# Sur chaque PR vers dev qui touche veille/, tutoriels/ ou fiches/ : front matter, nom de fichier,
+# périmètre, doublons, existence de la CVE, liens, contenu dangereux, puis génération du site.
+name: Contrôler les contributions
+
+on:
+  pull_request:
+    branches: [dev]
+    paths: ["veille/**", "tutoriels/**", "fiches/**"]
+
+# Lecture seule : le code de la PR s'exécute ici, il ne doit pouvoir rien modifier.
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer la PR et l'historique de dev
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Remettre les scripts et la configuration de dev
+        # Seul le contenu proposé vient de la PR. Tout le reste (scripts de contrôle, modèles,
+        # configuration d'Eleventy) est remis dans l'état de dev : un contributeur ne peut pas
+        # modifier le contrôle pour le faire passer, ni faire exécuter son propre code au build.
+        env:
+          BASE: ${{ github.base_ref }}
+        run: git restore --source "origin/$BASE" --staged --worktree -- . ':!veille' ':!tutoriels' ':!fiches'
+
+      - name: Installer Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Contrôler les fichiers modifiés
+        env:
+          BASE: ${{ github.base_ref }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMERO: ${{ github.event.pull_request.number }}
+        run: node scripts/verifier-contributions.mjs --base "origin/$BASE"
+
+      - name: Vérifier que le site se génère
+        run: |
+          npm ci
+          npm run check
+
+  etiqueter:
+    # Label « corrections » tant qu'un contrôle échoue (option 10). Les PR venant d'un fork n'ont
+    # qu'un jeton en lecture : l'étiquetage est alors sauté, le résultat des contrôles reste visible.
+    needs: verifier
+    if: always() && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Mettre à jour le label « corrections »
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMERO: ${{ github.event.pull_request.number }}
+          RESULTAT: ${{ needs.verifier.result }}
+        run: |
+          gh label create corrections --color D93F0B --description "Un contrôle automatique a échoué" 2>/dev/null || true
+          if [ "$RESULTAT" = "failure" ]; then
+            gh api "repos/$GH_REPO/issues/$NUMERO/labels" -f "labels[]=corrections" --silent
+          else
+            gh api -X DELETE "repos/$GH_REPO/issues/$NUMERO/labels/corrections" --silent 2>/dev/null || true
+          fi

@@ -17,7 +17,7 @@ export default function (config) {
   config.addPlugin(HtmlBasePlugin);
 
   // Contenus qui ne sont pas des pages du site.
-  for (const chemin of ["docs/", "doc/", "modeles/", "skills/", ".github/", "README.md", "node_modules/"]) {
+  for (const chemin of ["docs/", "doc/", "modeles/", "skills/", "scripts/", ".github/", "README.md", "node_modules/"]) {
     config.ignores.add(chemin);
   }
 
