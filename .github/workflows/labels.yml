@@ -1,0 +1,26 @@
+# Crée ou met à jour les labels utilisés par les workflows. À lancer une fois (onglet Actions,
+# « Créer les labels », Run workflow), puis à chaque ajout de label dans cette liste.
+name: Créer les labels
+
+on:
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Créer les labels
+        run: |
+          creer() { gh label create "$1" --color "$2" --description "$3" --force; }
+          creer proposition  8B7CF6 "Sujet proposé par le robot CERT-FR : à prendre avec /prendre"
+          creer relu         0E8A16 "Validé par un relecteur (/relu)"
+          creer corrections  D93F0B "Un contrôle automatique a échoué"
+          creer veille       1D76DB "Analyse de CVE (veille/)"
+          creer tutoriel     5319E7 "Tutoriel de correction (tutoriels/)"
+          creer fiche        FBCA04 "Fiche outil (fiches/)"

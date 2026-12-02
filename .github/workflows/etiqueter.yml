@@ -1,0 +1,22 @@
+# Pose les labels veille, tutoriel ou fiche selon les dossiers touchés par la PR (.github/labeler.yml).
+#
+# pull_request_target : le workflow tourne avec les droits du dépôt, y compris pour une PR venant
+# d'un fork, afin de pouvoir poser les labels. Il ne récupère ni n'exécute jamais le code de la PR :
+# actions/labeler lit seulement la liste des fichiers modifiés par l'API.
+name: Étiqueter les PR
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  etiqueter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
+        with:
+          sync-labels: true
