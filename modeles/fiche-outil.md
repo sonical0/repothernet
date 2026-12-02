@@ -4,6 +4,7 @@ outil: nom-de-l-outil
 auteur: pseudo
 date: AAAA-MM-JJ
 categorie: reseau # reseau | web | forensic | systeme | autre
+domaines: ["Apache", "PHP"] # technologies touchées, 1 à 5 : produit, langage, serveur, système…
 sources:
   - https://exemple.org/documentation
 ---

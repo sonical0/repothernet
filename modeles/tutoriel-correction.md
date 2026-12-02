@@ -2,6 +2,7 @@
 titre: "Corriger CVE-AAAA-NNNN sur environnement"
 cve: CVE-AAAA-NNNN
 environnement: linux # windows | linux | web | reseau | cloud | autre
+domaines: ["Apache", "PHP"] # technologies touchées, 1 à 5 : produit, langage, serveur, système…
 auteur: pseudo
 date: AAAA-MM-JJ
 teste_sur: "Debian 12, paquet produit 1.4.2"

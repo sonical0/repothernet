@@ -1,0 +1,2 @@
+{#- Étiquettes des domaines d'un contenu, liées à la page de chaque domaine. Attend « liste ». -#}
+{% for d in liste %}<a class="tag dom" href="/domaines/{{ d | slugify }}/">{{ d }}</a>{% endfor %}

@@ -66,6 +66,10 @@ Une fois l'analyse d'une CVE publiée, chacun peut proposer un tutoriel pas à p
 2. **Rédaction** : on copie `modeles/tutoriel-correction.md` vers `tutoriels/CVE-AAAA-NNNN-environnement.md` (prérequis, étapes, vérification, retour arrière).
 3. **PR, contrôles, relecture, fusion** : comme pour la veille CVE. Le tutoriel s'affiche sous l'analyse de sa CVE.
 
+### Catégories et domaines
+
+Chaque contenu porte une **catégorie** (`CVE`, `Tutoriel` ou `Fiche outil`), déduite de son dossier, et un ou plusieurs **domaines** : les technologies touchées (`Apache`, `PHP`, `nginx`, `Linux`…), à renseigner dans le champ `domaines` du front matter. Le site génère une page par domaine, qui regroupe analyses, tutoriels et fiches : on retrouve d'un clic tout ce qui concerne sa propre infrastructure.
+
 ### Avis de la communauté
 
 Chaque page publiée (analyse, tutoriel, fiche) peut être **notée de 1 à 5 et commentée** : pour enrichir une solution, poser une question ou signaler une erreur. Le site reste statique : les commentaires et les notes sont stockés dans les **GitHub Discussions** du dépôt et affichés sur la page par [giscus](https://giscus.app/fr). Une remarque qui demande une correction devient une PR, comme toute contribution.
@@ -137,6 +141,19 @@ DeepSeek et Gemini ont été retenus pour leur offre gratuite ; un **modèle loc
 - Intégration et déploiement continus : GitHub Actions
 - Hébergement : GitHub Pages
 - Lecture des flux d'avis de sécurité : reprise du module de lecture RSS de *veille-aggregator*, un projet personnel d'un membre de l'équipe
+
+### Générer le site en local
+
+Prérequis : Node.js 22 ou plus récent.
+
+```bash
+npm ci            # installe Eleventy (version figée dans package-lock.json)
+npm run serve     # génère le site et le sert sur http://localhost:8080, rechargé à chaque modification
+npm run build     # génère le site dans _site/
+npm run check     # vérifie que tout se génère, sans rien écrire
+```
+
+Les contenus sont dans `veille/`, `tutoriels/` et `fiches/` ; les gabarits dans `_includes/`, les pages fixes dans `pages/`, le style et le thème dans `assets/`. Le préfixe des liens se règle par la variable `PATH_PREFIX` (`/repothernet/` en production, `/repothernet/recette/` en recette) ; en local, il vaut `/`.
 
 ## Crédits
 

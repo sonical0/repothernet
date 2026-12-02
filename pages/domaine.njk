@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.domaines
+  size: 1
+  alias: domaine
+permalink: "/domaines/{{ domaine.slug }}/"
+eleventyComputed:
+  titre: "{{ domaine.nom }}"
+  description: "Analyses de CVE, tutoriels et fiches outils du domaine {{ domaine.nom }}."
+---
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow"><a href="/domaines/">// domaines</a></div>
+    <h1>{{ domaine.nom }}</h1>
+    <p>{{ domaine.pages.length }} contenu{% if domaine.pages.length > 1 %}s{% endif %}, du plus récent au plus ancien.</p>
+  </div>
+</section>
+<div class="wrap list">
+  {% for item in domaine.pages %}
+    {% include "partials/carte-contenu.njk" %}
+  {% endfor %}
+</div>

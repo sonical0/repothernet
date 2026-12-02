@@ -4,6 +4,7 @@ cve: CVE-AAAA-NNNN
 auteur: pseudo
 date: AAAA-MM-JJ
 environnement: web # windows | linux | web | reseau | cloud | autre
+domaines: ["Apache", "PHP"] # technologies touchées, 1 à 5 : produit, langage, serveur, système…
 gravite: critique # faible | moyenne | haute | critique
 exploitee: non # oui | non | inconnu
 produits: ["Produit 1.2 à 1.4"]

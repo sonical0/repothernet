@@ -1,0 +1,12 @@
+{#- Carte générique (analyse, tutoriel ou fiche), pour les pages de domaine. Attend « item ». -#}
+<a class="card" href="{{ item.url }}">
+  <div class="meta">
+    <span class="rub">{{ item.data.rubrique }}</span>
+    {% if item.data.cve %}<span class="cve">{{ item.data.cve }}</span>{% endif %}
+    {% if item.data.gravite %}<span class="sev {{ item.data.gravite | classeGravite }}">{{ item.data.gravite }}</span>{% endif %}
+    {% for d in item.data.domaines %}<span class="tag dom">{{ d }}</span>{% endfor %}
+    <time datetime="{{ item.date | dateIso }}">· {{ item.date | dateFr }}</time>
+  </div>
+  <h3>{{ item.data.titre }}</h3>
+  <p>{{ item.templateContent | extrait }}</p>
+</a>

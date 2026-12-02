@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+---
+<div class="wrap doc">
+  <article>
+    <div class="crumbs"><a href="/fiches/">Fiches outils</a> / {{ outil }}</div>
+    <h1>{{ titre }}</h1>
+    <div class="meta">
+      <span class="rub">{{ rubrique }}</span>
+      <span class="tag">{{ categorie }}</span>
+      {% set liste = domaines %}{% include "partials/domaines.njk" %}
+      <span>par @{{ auteur }} · <time datetime="{{ page.date | dateIso }}">{{ page.date | dateFr }}</time></span>
+    </div>
+    <div class="prose">
+{{ content | safe }}
+    </div>
+  </article>
+
+  <aside>
+    <section class="facts">
+      <h2>En bref</h2>
+      <dl>
+        <dt>Catégorie</dt><dd>{{ categorie }}</dd>
+        {% if domaines %}<dt>Domaines</dt><dd>{% set liste = domaines %}{% include "partials/domaines.njk" %}</dd>{% endif %}
+        {% include "partials/sources.njk" %}
+      </dl>
+      {% include "partials/modifier.njk" %}
+    </section>
+  </aside>
+</div>

@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+permalink: /veille/
+titre: Veille CVE
+description: Toutes les analyses de CVE publiées sur Repothernet, de la plus récente à la plus ancienne.
+---
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">// veille CVE commentée</div>
+    <h1>Analyses de vulnérabilités</h1>
+    <p>{{ collections.veille.length }} analyse{% if collections.veille.length > 1 %}s{% endif %}, de la plus récente à la plus ancienne. Les tutoriels de correction sont rattachés à l'analyse de leur CVE.</p>
+  </div>
+</section>
+<div class="wrap list">
+  {% for item in collections.veille %}
+    {% include "partials/carte-analyse.njk" %}
+  {% else %}
+    <p class="empty">Aucune analyse publiée pour l'instant.</p>
+  {% endfor %}
+</div>

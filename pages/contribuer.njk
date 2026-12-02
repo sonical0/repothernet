@@ -1,0 +1,50 @@
+---
+layout: layouts/base.njk
+permalink: /contribuer/
+titre: Contribuer
+description: Proposer une analyse de CVE, un tutoriel de correction ou une fiche outil sur Repothernet.
+---
+{%- set readme = site.depot + "/blob/" + site.branche + "/README.md" -%}
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">// contribuer</div>
+    <h1>Contribuer à Repothernet</h1>
+    <p>Tout passe par Git : une branche, un fichier Markdown, une pull request. Personne ne publie directement, chaque contenu est contrôlé puis relu.</p>
+  </div>
+</section>
+<div class="wrap doc">
+  <div class="prose">
+    <h2>Trois types de contributions</h2>
+    <table>
+      <thead><tr><th>Contenu</th><th>Branche</th><th>Fichier</th><th>Modèle</th></tr></thead>
+      <tbody>
+        <tr><td>Analyse de CVE</td><td><code>veille/CVE-AAAA-NNNN</code></td><td><code>veille/CVE-AAAA-NNNN.md</code></td><td><code>modeles/veille-cve.md</code></td></tr>
+        <tr><td>Tutoriel de correction</td><td><code>tutoriel/CVE-AAAA-NNNN-env</code></td><td><code>tutoriels/CVE-AAAA-NNNN-env.md</code></td><td><code>modeles/tutoriel-correction.md</code></td></tr>
+        <tr><td>Fiche outil</td><td><code>fiche/nom-outil</code></td><td><code>fiches/nom-outil.md</code></td><td><code>modeles/fiche-outil.md</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Le parcours d'une contribution</h2>
+    <ol>
+      <li><strong>Sujet</strong> : choisir une issue <code>proposition</code> (ouverte par le robot CERT-FR) et commenter <code>/prendre</code> pour se l'assigner.</li>
+      <li><strong>Branche</strong> depuis <code>dev</code>, nommée d'après l'identifiant du contenu.</li>
+      <li><strong>Rédaction</strong> : copier le modèle et le remplir, front matter compris.</li>
+      <li><strong>Pull request</strong> vers <code>dev</code>, avec <code>Closes #n</code>.</li>
+      <li><strong>Contrôles automatiques</strong> : front matter, nom du fichier, doublons, existence de la CVE, liens.</li>
+      <li><strong>Relecture</strong> : le relecteur commente <code>/relu</code> quand il valide.</li>
+      <li><strong>Recette</strong> : à la fusion, la contribution apparaît sur le site de recette.</li>
+      <li><strong>Publication</strong> : une PR de <code>dev</code> vers <code>main</code> met le site à jour.</li>
+    </ol>
+
+    <h2>En savoir plus</h2>
+    <p>Le détail du processus, l'organisation des branches et la politique de modération sont dans le <a href="{{ readme }}#processus-de-contribution">README du dépôt</a>.</p>
+  </div>
+  <aside>
+    <section class="facts">
+      <h2>Liens utiles</h2>
+      <a class="linked" href="{{ site.depot }}/issues?q=is%3Aissue%20is%3Aopen%20label%3Aproposition">Sujets proposés<span class="src">issues ouvertes par le robot CERT-FR</span></a>
+      <a class="linked" href="{{ site.depot }}/tree/{{ site.branche }}/modeles">Modèles de contenu<span class="src">dossier modeles/ du dépôt</span></a>
+      <a class="linked" href="{{ readme }}#modération-des-contributions">Politique de modération<span class="src">ce qui est vérifié, et par qui</span></a>
+    </section>
+  </aside>
+</div>
