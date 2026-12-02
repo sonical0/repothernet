@@ -4,9 +4,10 @@ Site communautaire francophone de **veille et de pratique en cybersécurité**, 
 
 ## Concept
 
-Repothernet publie deux types de contenus, tous proposés par la communauté :
+Repothernet publie trois types de contenus, tous proposés par la communauté :
 
 - **Veille CVE commentée** : l'analyse d'une vulnérabilité par un praticien. Que touche-t-elle ? Est-elle exploitée ? Comment la détecter ? Comment la corriger ou la contourner en attendant le correctif ? L'objectif est d'apporter ce qu'un avis brut ne dit pas : le retour du terrain.
+- **Tutoriels de correction** : corriger ou contourner une CVE pas à pas, dans un environnement précis (Debian, Windows Server, pare-feu…).
 - **Fiches outils** : des aide-mémoire courts et normés sur les outils du métier (nmap, Wireshark, Burp Suite, Volatility…) : usages courants, commandes clés, pièges à éviter.
 
 Le site est **statique** : aucune base de données, aucun compte, aucun back-office. Chaque contribution est un fichier Markdown proposé par *pull request* sur ce dépôt. Une fois relue et fusionnée, l'intégration continue reconstruit le site et le publie sur GitHub Pages.
@@ -93,7 +94,7 @@ Le cycle : `branche de contribution` → PR → `dev` (recette) → PR de public
 | `/prendre` | issue | assigne l'issue à l'auteur du commentaire (refusé si elle est déjà prise) |
 | `/relu` | PR | ajoute le label `relu` ; réservé aux relecteurs |
 
-Ces commandes sont de petits workflows GitHub Actions déclenchés par un commentaire ; ils seront mis en place avec l'intégration continue (atelier 2).
+Ces commandes sont de petits workflows GitHub Actions déclenchés par un commentaire : [`.github/workflows/commandes.yml`](.github/workflows/commandes.yml). Le bot répond en commentaire, par exemple quand un sujet est déjà pris.
 
 ### Modèles fournis
 
@@ -123,6 +124,30 @@ Principe : **aucune contribution n'est fusionnée sans au moins un relecteur aut
 | 14 | Présélection | **Classement par environnement puis par type** | Chacun relit et lit ce qu'il connaît : un spécialiste Windows ne voit que les contributions Windows | ★ | Champ `environnement` du front matter des analyses et tutoriels (windows, linux, web, réseau…), `categorie` pour les fiches, et type (analyse, tutoriel, fiche) transformés en labels ; filtres par label dans la liste des PR et sur le site |
 | 15 | Scoring | **Score de la communauté** | Les contenus les mieux notés et les plus commentés remontent en tête ; les contenus mal notés sont signalés pour relecture | ★★★ | Notes et réactions des GitHub Discussions (giscus) relevées par un workflow planifié, qui écrit un fichier de données lu par Eleventy au build |
 
+### État au rendu de l'atelier 2
+
+Les prétraitements ont été intégrés par ordre de priorité. Ceux qui ne le sont pas sont justifiés : moyens, coût ou faisabilité.
+
+| # | Option | État | Où, ou pourquoi pas |
+|---|---|---|---|
+| 1 | Relecture obligatoire avant fusion | ⚙️ Réglage | Protection des branches `main` et `dev` dans les réglages du dépôt (Settings → Branches) : rien à coder, à activer au passage en public |
+| 2 | Liste des relecteurs autorisés | ✅ Intégrée | [`.github/CODEOWNERS`](.github/CODEOWNERS) : relecture demandée d'office aux deux membres ; bloquante avec l'option « Require review from Code Owners » de la protection de branche |
+| 3 | Relecteur automatique (modèle de langage) | ❌ Non intégrée | **Moyens et coût** : clé d'API à gérer en secret, quotas gratuits variables, et les PR venant d'un *fork* n'ont pas accès aux secrets (il faudrait un second circuit). **Faisabilité** : ★★ pour un gain limité tant que la communauté compte deux membres. La skill [`skills/moderer-contribution`](skills/moderer-contribution/) permet déjà une relecture assistée, lancée par un relecteur |
+| 4 | Contrôles automatiques bloquants | ✅ Intégrée | [`scripts/verifier-contributions.mjs`](scripts/verifier-contributions.mjs), lancé par [`controles.yml`](.github/workflows/controles.yml) sur chaque PR vers `dev` : front matter, valeurs permises, nom de fichier, périmètre (`veille/`, `tutoriels/`, `fiches/` seulement), restes du modèle, et le site doit toujours se générer |
+| 5 | Vérification que la CVE existe | ✅ Intégrée | Même script : API publique de cve.org ; une CVE inconnue ou rejetée est refusée |
+| 6 | Détection de contenu dangereux | ✅ Partielle | Secrets (clés privées, jetons) **bloquants** ; données personnelles et blocs de code de plus de 60 lignes (code d'exploitation possible) **signalés**. L'avis du modèle de langage sur les cas douteux dépend de l'option 3 |
+| 7 | Filtrage par mots-clés | ✅ Partielle | Sur les PR : [`scripts/mots-signales.txt`](scripts/mots-signales.txt), complété par les modérateurs, plus les motifs d'e-mail et de téléphone ; avertissement, jamais de refus. Sur les Discussions : non, giscus n'est pas déployé (voir option 15) |
+| 8 | Dédoublonnage par identifiant CVE | ✅ Intégrée | Nom de fichier = identifiant ; avertissement si une autre PR ouverte touche le même fichier ; le robot ne propose pas une CVE déjà analysée ou déjà proposée ; `/prendre` refuse une issue déjà prise |
+| 9 | Liens morts et sources | ✅ Intégrée | Chaque lien du contenu est testé : 404 ou 410 bloquant, autre échec signalé ; avertissement si une analyse n'a aucune source officielle |
+| 10 | Labels automatiques | ✅ Intégrée | `veille`, `tutoriel`, `fiche` selon le dossier ([`etiqueter.yml`](.github/workflows/etiqueter.yml)), `relu` par `/relu`, `corrections` quand un contrôle échoue |
+| 11 | Deux relecteurs pour les CVE critiques | ❌ Non intégrée | **Faisabilité** : l'équipe compte deux membres ; l'auteur ne pouvant pas se relire, un seul relecteur est possible. Un réglage de branche suffira quand la communauté grandira |
+| 12 | Score de qualité | ❌ Non intégrée | Produit par le relecteur automatique : dépend de l'option 3 |
+| 13 | Réponses de modération types | ✅ Intégrée | [`skills/moderer-contribution`](skills/moderer-contribution/) (atelier 1) |
+| 14 | Classement par environnement puis par type | ✅ Partielle | Type : labels automatiques, et sur le site, catégorie de chaque contenu et pages par domaine (Apache, PHP, Linux…). Label d'environnement : non, car il faudrait lire le contenu de la PR dans un workflow qui a les droits d'écriture, ce qui ouvre une faille pour les PR venant d'un *fork* |
+| 15 | Score de la communauté | ❌ Non intégrée | **Faisabilité** : giscus exige un dépôt public, les Discussions activées et l'application giscus installée, puis un workflow planifié qui relève les notes (★★★). **Délai** : hors de portée des deux semaines de l'atelier ; c'est la première évolution prévue |
+
+Hors de ce tableau, la **prévisualisation de chaque PR** (section « Organisation des branches ») n'est pas intégrée non plus : GitHub Pages ne sert qu'un site par dépôt, et un aperçu par PR demanderait un second hébergeur (Netlify, Surge) et son jeton en secret. La **recette** (`/recette/`, publiée à chaque fusion dans `dev`) joue ce rôle avant la mise en production.
+
 ### Relecteur automatique : DeepSeek, Gemini ou modèle local
 
 DeepSeek et Gemini ont été retenus pour leur offre gratuite ; un **modèle local** est possible en plus. Le principe : le workflow lit le fichier de la PR, l'envoie au modèle avec une **grille de relecture** (exactitude technique, sources, ton, contenu dangereux, respect du modèle), puis publie l'avis.
@@ -134,6 +159,53 @@ DeepSeek et Gemini ont été retenus pour leur offre gratuite ; un **modèle loc
 - **Limites du gratuit.** Quotas par minute et par jour : à surveiller. Si le service est indisponible, le *check* passe en « non évalué » et la relecture humaine reste possible.
 - **Modèle local.** Un serveur compatible avec l'API OpenAI (Ollama, llama.cpp, LM Studio) tourne sur une machine de l'équipe ; `LLM_PROVIDER=local` et `LLM_URL` pointent vers lui. Avantages : aucun quota, aucun envoi vers un tiers, aucun coût. Contraintes : un *runner* GitHub Actions auto-hébergé sur cette machine (les runners GitHub n'atteignent pas un poste local), une machine allumée, et un modèle plus petit donc moins fiable : on le garde pour la présélection, la relecture humaine reste obligatoire. Si le serveur local est éteint, le workflow bascule sur DeepSeek ou Gemini, ou passe en « non évalué ».
 - **Données.** Tout le contenu est destiné à être public ; rien de confidentiel ne part vers l'API.
+
+## Pipeline d'intégration continue
+
+Le site est **généré et publié par GitHub Actions** ; personne ne publie à la main.
+
+- **Production** : <https://sonical0.github.io/repothernet/>, depuis `main`.
+- **Recette** : <https://sonical0.github.io/repothernet/recette/>, depuis `dev`.
+
+```mermaid
+flowchart LR
+  R["Robot CERT-FR<br>chaque matin"] -->|issue « proposition »| I["Issue"]
+  I -->|/prendre| B["Branche + fichier<br>depuis le modèle"]
+  B --> PR["Pull request vers dev"]
+  PR --> C{"Contrôles<br>automatiques"}
+  C -->|échec : label corrections| B
+  C -->|succès| L["Relecture<br>/relu"]
+  L -->|fusion| D["dev"]
+  D -->|Eleventy| REC["Site de recette<br>/recette/"]
+  D -->|PR de publication| M["main"]
+  M -->|Eleventy| PROD["Site de production"]
+```
+
+| Workflow | Déclencheur | Rôle | Droits |
+|---|---|---|---|
+| [`publier.yml`](.github/workflows/publier.yml) | push sur `main` ou `dev` | Node 24, `npm ci`, génération Eleventy avec le bon préfixe d'adresse, publication dans la branche `gh-pages` (racine ou `recette/`) | `contents: write` |
+| [`controles.yml`](.github/workflows/controles.yml) | PR vers `dev` qui touche du contenu | Contrôles des contributions, puis génération du site à blanc ; label `corrections` en cas d'échec | lecture seule (étiquetage à part) |
+| [`etiqueter.yml`](.github/workflows/etiqueter.yml) | PR ouverte ou mise à jour | Labels `veille`, `tutoriel`, `fiche` selon les dossiers | `pull-requests: write` |
+| [`commandes.yml`](.github/workflows/commandes.yml) | commentaire | `/prendre` et `/relu` | `issues` et `pull-requests: write` |
+| [`robot-cert-fr.yml`](.github/workflows/robot-cert-fr.yml) | chaque jour à 6 h UTC, ou à la main (mode essai possible) | Issues `proposition` à partir des avis et alertes du CERT-FR | `issues: write` |
+| [`labels.yml`](.github/workflows/labels.yml) | à la main | Crée ou met à jour les labels | `issues: write` |
+
+**Historique.** Chaque publication est un commit de la branche `gh-pages`, qui garde toutes les versions publiées du site : on retrouve ce qui était en ligne à une date donnée, et le message du commit indique le commit source.
+
+**Sécurité.** Toutes les actions sont épinglées par leur empreinte (SHA) et chaque workflow n'a que les droits dont il a besoin. Le texte d'un commentaire n'est jamais copié dans une commande shell. Les contrôles d'une PR s'exécutent avec le script de `dev`, pas celui de la PR. Le Markdown des contributions n'est pas interprété comme un gabarit : une contribution ne peut pas exécuter de code pendant la génération.
+
+### Difficultés rencontrées et solutions
+
+| Difficulté | Solution |
+|---|---|
+| Le même site sert sous deux adresses (`/repothernet/` et `/repothernet/recette/`) | Préfixe des liens lu dans la variable `PATH_PREFIX`, appliqué à tous les liens par le plugin HTML de base d'Eleventy |
+| Publier la recette sans écraser la production, et inversement, sans laisser en ligne les pages supprimées | Script [`publier-gh-pages.sh`](scripts/publier-gh-pages.sh) : `rsync --delete` dans le seul dossier visé, plutôt que l'action `peaceiris/actions-gh-pages` dont l'option `keep_files` garde les pages supprimées |
+| Une contribution contenant `{{` cassait la génération, et pouvait exécuter du code | Markdown non interprété comme un gabarit Nunjucks |
+| Un contributeur pourrait modifier le script de contrôle dans sa PR pour le faire passer | Le workflow remet tout sauf le contenu dans l'état de `dev` avant de contrôler |
+| Un commentaire `/prendre $(commande)` pourrait s'exécuter dans le shell | Le texte n'est lu que par `startsWith()` dans les conditions ; auteur et numéro passent par des variables d'environnement |
+| Poser des labels sur une PR venant d'un *fork* (jeton en lecture seule) | `pull_request_target`, sans jamais récupérer le code de la PR |
+| Les flux du CERT-FR ne citent presque jamais les identifiants CVE, et leur adresse a changé (`cert.ssi.gouv.fr` → `cert.cyber.gouv.fr`) | Lecture du détail JSON de chaque avis ; adresses vérifiées et mises à jour |
+| Un bulletin mensuel cite des centaines de CVE et noierait la file | Au plus 10 issues par jour et une CVE par avis : des sujets variés, les suivants les jours d'après |
 
 ## Pile technique
 
