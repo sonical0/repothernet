@@ -1,0 +1,45 @@
+{%- set issuesProposition = site.depot + "/issues?q=is%3Aissue%20is%3Aopen%20label%3Aproposition" -%}
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if titre %}{{ titre }} · {% endif %}Repothernet</title>
+<meta name="description" content="{{ description or site.description }}">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="p">~/</span>{{ site.nom }}<span class="cur"></span></a>
+    <nav class="main" aria-label="Navigation principale">
+      <a href="/veille/"{% if page.url.startsWith("/veille/") or page.url.startsWith("/tutoriels/") %} class="on" aria-current="page"{% endif %}>Veille CVE</a>
+      <a href="/fiches/"{% if page.url.startsWith("/fiches/") %} class="on" aria-current="page"{% endif %}>Fiches outils</a>
+      <a href="{{ issuesProposition }}">Sujets proposés</a>
+      <a href="/contribuer/"{% if page.url == "/contribuer/" %} class="on" aria-current="page"{% endif %}>Contribuer</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Basculer entre le mode clair et le mode sombre" title="Mode clair / sombre" style="margin-left:auto">
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/></svg>
+      <span class="lbl">thème</span>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+{{ content | safe }}
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Repothernet · contenus sous licence CC BY-SA 4.0</span>
+    <a href="{{ site.depot }}">Dépôt GitHub</a>
+    <a href="{{ site.depot }}/blob/{{ site.branche }}/README.md#modération-des-contributions">Politique de modération</a>
+    <span class="right">généré par Eleventy · publié par GitHub Actions</span>
+  </div>
+</footer>
+</body>
+</html>

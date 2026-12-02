@@ -1,0 +1,14 @@
+{#- Carte d'une analyse de CVE. Attend la variable « item » (page de la collection veille). -#}
+<a class="card" href="{{ item.url }}">
+  <div class="meta">
+    <span class="cve">{{ item.data.cve }}</span>
+    <span class="sev {{ item.data.gravite | classeGravite }}">{{ item.data.gravite }}</span>
+    {% if item.data.exploitee == "oui" %}<span class="tag exp">exploitée</span>{% endif %}
+    <span class="tag">{{ item.data.environnement }}</span>
+    <time datetime="{{ item.date | dateIso }}">· {{ item.date | dateFr }}</time>
+  </div>
+  <h3>{{ item.data.titre }}</h3>
+  <p>{{ item.templateContent | extrait }}</p>
+  {%- set nbTutos = (collections.tutoriels | pourCve(item.data.cve)).length %}
+  <div class="by"><span>par <b class="dim">@{{ item.data.auteur }}</b></span><span>{{ item.templateContent | lecture }} min</span>{% if nbTutos %}<span>{{ nbTutos }} tutoriel{% if nbTutos > 1 %}s{% endif %} de correction</span>{% endif %}</div>
+</a>

@@ -1,0 +1,5 @@
+{#- Liste des sources d'un contenu (front matter « sources »). -#}
+{% if sources and sources.length %}
+<dt>Sources</dt>
+<dd><ul>{% for s in sources %}<li><a href="{{ s }}" rel="noopener">{{ s | replace("https://", "") }}</a></li>{% endfor %}</ul></dd>
+{% endif %}

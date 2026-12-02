@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+---
+{%- set analyse = (collections.veille | pourCve(cve))[0] -%}
+<div class="wrap doc">
+  <article>
+    <div class="crumbs"><a href="/veille/">Veille CVE</a> / {% if analyse %}<a href="{{ analyse.url }}">{{ cve }}</a>{% else %}{{ cve }}{% endif %} / tutoriel {{ environnement }}</div>
+    <h1>{{ titre }}</h1>
+    <div class="meta">
+      <span class="cve">{{ cve }}</span>
+      <span class="tag">{{ environnement }}</span>
+      <span>par @{{ auteur }} · <time datetime="{{ page.date | dateIso }}">{{ page.date | dateFr }}</time> · {{ content | lecture }} min</span>
+    </div>
+    <div class="prose">
+{{ content | safe }}
+    </div>
+  </article>
+
+  <aside>
+    <section class="facts">
+      <h2>En bref</h2>
+      <dl>
+        <dt>Environnement</dt><dd>{{ environnement }}</dd>
+        <dt>Testé sur</dt><dd>{{ teste_sur }}</dd>
+        {% include "partials/sources.njk" %}
+      </dl>
+      {% if analyse %}
+      <a class="linked" href="{{ analyse.url }}">← Analyse de {{ cve }}<span class="src">{{ analyse.data.titre }}</span></a>
+      {% endif %}
+      {% include "partials/modifier.njk" %}
+    </section>
+  </aside>
+</div>
