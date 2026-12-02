@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireshark · Repothernet</title>
+<meta name="description" content="Veille et pratique en cybersécurité, par la communauté : analyses de CVE, tutoriels de correction et fiches outils.">
+<link rel="stylesheet" href="/repothernet/recette/assets/site.css">
+<script src="/repothernet/recette/assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/repothernet/recette/"><span class="p">~/</span>repothernet<span class="cur"></span></a>
+    <nav class="main" aria-label="Navigation principale">
+      <a href="/repothernet/recette/veille/">Veille CVE</a>
+      <a href="/repothernet/recette/fiches/" class="on" aria-current="page">Fiches outils</a>
+      <a href="/repothernet/recette/domaines/">Domaines</a>
+      <a href="https://github.com/sonical0/repothernet/issues?q=is%3Aissue%20is%3Aopen%20label%3Aproposition">Sujets proposés</a>
+      <a href="/repothernet/recette/contribuer/">Contribuer</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Basculer entre le mode clair et le mode sombre" title="Mode clair / sombre" style="margin-left:auto">
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"></path></svg>
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"></path></svg>
+      <span class="lbl">thème</span>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+<div class="wrap doc">
+  <article>
+    <div class="crumbs"><a href="/repothernet/recette/fiches/">Fiches outils</a> / wireshark</div>
+    <h1>Wireshark</h1>
+    <div class="meta">
+      <span class="rub">Fiche outil</span>
+      <span class="tag">reseau</span>
+      <a class="tag dom" href="/repothernet/recette/domaines/reseau/">Réseau</a><a class="tag dom" href="/repothernet/recette/domaines/tls/">TLS</a>
+
+      <span>par @kbenali · <time datetime="2026-11-18">18 nov. 2026</time></span>
+    </div>
+    <div class="prose">
+<h2>À quoi ça sert</h2>
+<p>Capturer et analyser le trafic réseau paquet par paquet, avec des filtres d'affichage pour isoler ce qui compte.</p>
+<h2>Installation</h2>
+<pre><code class="language-bash">sudo apt install wireshark tshark
+tshark --version
+</code></pre>
+<h2>Commandes clés</h2>
+<pre><code class="language-bash">tshark -i eth0 -w capture.pcapng                                         # capturer dans un fichier
+tshark -r capture.pcapng -Y 'dns.qry.name contains &quot;exemple&quot;'           # filtrer les requêtes DNS
+tshark -r capture.pcapng -Y 'tls.handshake.type == 1' -T fields -e tls.handshake.extensions_server_name   # noms TLS demandés
+</code></pre>
+<p>Filtres d'affichage utiles dans l'interface : <code>http.request</code>, <code>tcp.flags.reset == 1</code>, <code>ip.addr == 10.0.0.12</code>.</p>
+<h2>Pièges à éviter</h2>
+<ul>
+<li>Ne pas confondre filtre de capture (syntaxe BPF, <code>port 53</code>) et filtre d'affichage (<code>dns</code>).</li>
+<li>Une capture contient souvent des données personnelles ou des secrets : la stocker et la partager avec précaution.</li>
+</ul>
+<h2>Pour aller plus loin</h2>
+<p>La documentation officielle (lien dans l'encadré) et le guide des filtres d'affichage.</p>
+<p><em>Contenu d'exemple fictif, rédigé pour illustrer le site.</em></p>
+
+    </div>
+  </article>
+
+  <aside>
+    <section class="facts">
+      <h2>En bref</h2>
+      <dl>
+        <dt>Catégorie</dt><dd>reseau</dd>
+        <dt>Domaines</dt><dd><a class="tag dom" href="/repothernet/recette/domaines/reseau/">Réseau</a><a class="tag dom" href="/repothernet/recette/domaines/tls/">TLS</a>
+</dd>
+        
+<dt>Sources</dt>
+<dd><ul><li><a href="https://www.wireshark.org/docs/" rel="noopener">www.wireshark.org/docs/</a></li></ul></dd>
+
+
+      </dl>
+      <a class="linked" href="https://github.com/sonical0/repothernet/blob/dev/fiches/wireshark.md">Proposer une correction<span class="src">modifier ce fichier sur GitHub, puis ouvrir une PR</span></a>
+
+    </section>
+  </aside>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Repothernet · contenus sous licence CC BY-SA 4.0</span>
+    <a href="https://github.com/sonical0/repothernet">Dépôt GitHub</a>
+    <a href="https://github.com/sonical0/repothernet/blob/dev/README.md#modération-des-contributions">Politique de modération</a>
+    <span class="right">généré par Eleventy · publié par GitHub Actions</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribuer · Repothernet</title>
+<meta name="description" content="Proposer une analyse de CVE, un tutoriel de correction ou une fiche outil sur Repothernet.">
+<link rel="stylesheet" href="/repothernet/recette/assets/site.css">
+<script src="/repothernet/recette/assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/repothernet/recette/"><span class="p">~/</span>repothernet<span class="cur"></span></a>
+    <nav class="main" aria-label="Navigation principale">
+      <a href="/repothernet/recette/veille/">Veille CVE</a>
+      <a href="/repothernet/recette/fiches/">Fiches outils</a>
+      <a href="/repothernet/recette/domaines/">Domaines</a>
+      <a href="https://github.com/sonical0/repothernet/issues?q=is%3Aissue%20is%3Aopen%20label%3Aproposition">Sujets proposés</a>
+      <a href="/repothernet/recette/contribuer/" class="on" aria-current="page">Contribuer</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Basculer entre le mode clair et le mode sombre" title="Mode clair / sombre" style="margin-left:auto">
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"></path></svg>
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"></path></svg>
+      <span class="lbl">thème</span>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">// contribuer</div>
+    <h1>Contribuer à Repothernet</h1>
+    <p>Tout passe par Git : une branche, un fichier Markdown, une pull request. Personne ne publie directement, chaque contenu est contrôlé puis relu.</p>
+  </div>
+</section>
+<div class="wrap doc">
+  <div class="prose">
+    <h2>Trois types de contributions</h2>
+    <table>
+      <thead><tr><th>Contenu</th><th>Branche</th><th>Fichier</th><th>Modèle</th></tr></thead>
+      <tbody>
+        <tr><td>Analyse de CVE</td><td><code>veille/CVE-AAAA-NNNN</code></td><td><code>veille/CVE-AAAA-NNNN.md</code></td><td><code>modeles/veille-cve.md</code></td></tr>
+        <tr><td>Tutoriel de correction</td><td><code>tutoriel/CVE-AAAA-NNNN-env</code></td><td><code>tutoriels/CVE-AAAA-NNNN-env.md</code></td><td><code>modeles/tutoriel-correction.md</code></td></tr>
+        <tr><td>Fiche outil</td><td><code>fiche/nom-outil</code></td><td><code>fiches/nom-outil.md</code></td><td><code>modeles/fiche-outil.md</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Le parcours d'une contribution</h2>
+    <ol>
+      <li><strong>Sujet</strong> : choisir une issue <code>proposition</code> (ouverte par le robot CERT-FR) et commenter <code>/prendre</code> pour se l'assigner.</li>
+      <li><strong>Branche</strong> depuis <code>dev</code>, nommée d'après l'identifiant du contenu.</li>
+      <li><strong>Rédaction</strong> : copier le modèle et le remplir, front matter compris.</li>
+      <li><strong>Pull request</strong> vers <code>dev</code>, avec <code>Closes #n</code>.</li>
+      <li><strong>Contrôles automatiques</strong> : front matter, nom du fichier, doublons, existence de la CVE, liens.</li>
+      <li><strong>Relecture</strong> : le relecteur commente <code>/relu</code> quand il valide.</li>
+      <li><strong>Recette</strong> : à la fusion, la contribution apparaît sur le site de recette.</li>
+      <li><strong>Publication</strong> : une PR de <code>dev</code> vers <code>main</code> met le site à jour.</li>
+    </ol>
+
+    <h2>En savoir plus</h2>
+    <p>Le détail du processus, l'organisation des branches et la politique de modération sont dans le <a href="https://github.com/sonical0/repothernet/blob/dev/README.md#processus-de-contribution">README du dépôt</a>.</p>
+  </div>
+  <aside>
+    <section class="facts">
+      <h2>Liens utiles</h2>
+      <a class="linked" href="https://github.com/sonical0/repothernet/issues?q=is%3Aissue%20is%3Aopen%20label%3Aproposition">Sujets proposés<span class="src">issues ouvertes par le robot CERT-FR</span></a>
+      <a class="linked" href="https://github.com/sonical0/repothernet/tree/dev/modeles">Modèles de contenu<span class="src">dossier modeles/ du dépôt</span></a>
+      <a class="linked" href="https://github.com/sonical0/repothernet/blob/dev/README.md#modération-des-contributions">Politique de modération<span class="src">ce qui est vérifié, et par qui</span></a>
+    </section>
+  </aside>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Repothernet · contenus sous licence CC BY-SA 4.0</span>
+    <a href="https://github.com/sonical0/repothernet">Dépôt GitHub</a>
+    <a href="https://github.com/sonical0/repothernet/blob/dev/README.md#modération-des-contributions">Politique de modération</a>
+    <span class="right">généré par Eleventy · publié par GitHub Actions</span>
+  </div>
+</footer>
+</body>
+</html>
