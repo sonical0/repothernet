@@ -1,7 +1,7 @@
 ---
-title: Repothernet — Atelier 1
-footer: Repothernet · TRDE512 · Atelier 1
-duration: 8
+title: Repothernet — Ateliers 1 et 2
+footer: Repothernet · TRDE512 · Intégration continue
+duration: 10
 theme:
   accent: "#8B7CF6"
   dark: "#0B0B0D"
@@ -12,11 +12,11 @@ theme:
 ---
 
 @cover @dark
-^ TRDE512 · Intégration continue · Atelier 1
+^ TRDE512 · Intégration continue · Ateliers 1 et 2
 # Repothernet // la veille cyber par pull request
 Alexandre AS · Tristan TD
 
-Note: Présenter l'équipe et annoncer le plan : le sujet, le processus de contribution, la modération.
+Note: Présenter l'équipe et annoncer le plan : le sujet, le processus de contribution, la modération, puis le site généré, le pipeline, les prétraitements et les difficultés.
 
 ---
 
@@ -49,7 +49,7 @@ Note: Pourquoi Git : historique, relecture avant publication, attribution des au
 - PR `dev` → `main` : Eleventy reconstruit, Pages publie
 :::
 
-Note: Même circuit pour les trois contributions : analyse de CVE, tutoriel de correction, fiche outil. Les commandes sur commentaire sont de petits workflows GitHub Actions, prévus à l'atelier 2.
+Note: Même circuit pour les trois contributions : analyse de CVE, tutoriel de correction, fiche outil. Les commandes sur commentaire sont de petits workflows GitHub Actions : le bot répond en commentaire.
 
 ---
 
@@ -95,13 +95,84 @@ Note: Idées de Tristan : les tutoriels notés et commentés, l'organisation des
 - Mots-clés : langage inapproprié, données personnelles (RGPD)
 :::
 
-Note: 15 options classées par priorité dans le README, dont le classement par environnement et le score de la communauté (notes et commentaires). Le modèle local évite quotas et envoi à un tiers, mais demande un runner auto-hébergé. Les prétraitements non retenus seront justifiés à l'atelier 2.
+Note: 15 options classées par priorité dans le README, dont le classement par environnement et le score de la communauté (notes et commentaires). Le modèle local évite quotas et envoi à un tiers, mais demande un runner auto-hébergé. Ce qui a été intégré ou non est détaillé deux slides plus loin.
+
+---
+
+^ Le site généré
+## Eleventy transforme chaque fichier Markdown en page
+
+::: cols
+- **Trois catégories** : `CVE`, `Tutoriel`, `Fiche outil`, déduites du dossier
+- **Domaines** (Apache, PHP, Linux…) : une page regroupe tout ce qui touche une technologie
+- Chaque analyse liste les tutoriels de sa CVE
+- Mode clair et sombre, repris de la maquette
+- `npm run serve` : le site en local, rechargé à chaque modification
++++
+![Page d'accueil du site généré](site-accueil.png)
+:::
+
+Note: Le contenu d'exemple est fictif. Le Markdown des contributions n'est pas interprété comme un gabarit : une contribution ne peut pas exécuter de code pendant la génération. Le préfixe des adresses change entre production et recette (variable PATH_PREFIX).
+
+---
+
+^ Le pipeline
+## Un push suffit : le site se reconstruit et se publie
+
+::: flow
+- PR vers `dev` : contrôles automatiques
+- Relecture `/relu`, fusion dans `dev`
+- Actions : Node 24, `npm ci`, Eleventy
+- Branche `gh-pages`, dossier `recette/`
+- PR `dev` → `main` : même circuit, à la racine
+:::
+
+Note: Six workflows : publier (push main/dev, génère et publie), controles (PR de contenu : vérifications et génération à blanc), commandes (/prendre, /relu), robot-cert-fr (chaque matin), etiqueter (labels par dossier), labels (création des labels). Historisation : chaque publication est un commit de gh-pages, on retrouve toute version publiée. Actions épinglées par SHA, droits minimaux par workflow. Deux autres workflows : étiquetage des PR par dossier, création des labels.
+
+---
+
+^ Les prétraitements
+## Tout ce qui est mécanique est automatisé
+
+::: cols
+### Intégrés
+- Front matter, valeurs, nom de fichier, périmètre
+- La CVE existe (cve.org), pas de doublon
+- Liens morts, source officielle
+- Secrets **bloquants** ; données personnelles et mots signalés
+- Labels automatiques, `CODEOWNERS`
+- Robot CERT-FR : 10 sujets par jour
++++
+### Non intégrés, et pourquoi
+- **Relecteur LLM** et score de qualité : clé en secret, quotas, PR de fork sans secrets
+- **Deux relecteurs** : nous sommes deux, l'auteur ne se relit pas
+- **giscus** et score de la communauté : dépôt public et Discussions requis, ★★★
+- **Aperçu par PR** : un second hébergeur ; la recette en tient lieu
+:::
+
+Note: Le tableau complet, option par option, est dans le README, section « État au rendu de l'atelier 2 ». La protection des branches est un réglage du dépôt, activé au passage en public.
+
+---
+
+^ Les difficultés
+## Chaque difficulté a laissé une règle dans le pipeline
+
+| Difficulté | Solution |
+|---|---|
+| Deux adresses : production et `/recette/` | préfixe des liens par variable d'environnement |
+| Publier l'une sans écraser l'autre | script `rsync --delete` dans le seul dossier visé |
+| Un contributeur modifie le contrôle dans sa PR | le script de `dev` est remis avant de contrôler |
+| `/prendre $(commande)` dans un commentaire | texte jamais passé au shell |
+| Flux CERT-FR sans identifiants CVE | lecture du JSON de chaque avis |
+| Un bulletin cite des centaines de CVE | 10 issues par jour, une CVE par avis |
+
+Note: Autres points : l'adresse du CERT-FR a changé (cert.ssi.gouv.fr vers cert.cyber.gouv.fr) ; les labels des PR de fork passent par pull_request_target, sans jamais récupérer le code de la PR.
 
 ---
 
 @dark
-^ Les skills et la suite
-## Deux skills pour déléguer contribution et modération à une IA
+^ Démo et suite
+## Deux skills, un site en ligne, une communauté à ouvrir
 
 ::: cards
 ### contribuer-veille-cve
@@ -109,8 +180,9 @@ Procédure en 9 étapes, règles de gravité, liste de contrôle.
 +++
 ### moderer-contribution
 Contrôles, grille de relecture, six réponses types.
++++
+### Prochaine étape
+giscus et score de la communauté, relecteur LLM.
 :::
 
-- **Atelier 2** : génération Eleventy, workflow, GitHub Pages, prétraitements
-
-Note: Les skills décrivent les procédures des étapes 3 et 4. Suite : implémenter le pipeline et préparer l'oral du 17/12.
+Note: Site : https://sonical0.github.io/repothernet/ (recette : /recette/). Démo : une issue proposée par le robot, /prendre, une PR avec une erreur volontaire (contrôles en échec, label corrections), correction, /relu, fusion, recette mise à jour.
