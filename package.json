@@ -1,0 +1,19 @@
+{
+  "name": "repothernet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site communautaire francophone de veille et de pratique en cybersécurité, généré par Eleventy.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "check": "eleventy --dryrun"
+  },
+  "license": "CC-BY-SA-4.0",
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}
