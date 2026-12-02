@@ -75,7 +75,7 @@ nav.main a.on { color: var(--ink); }
 
 /* Bandeau */
 .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--line); }
-.hero .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .04em; }
+.eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .04em; }
 .hero h1 { font-size: 44px; line-height: 1.1; letter-spacing: -.02em; font-weight: 650; margin: 14px 0 16px; max-width: 760px; }
 .hero p { font-size: 17px; color: var(--ink-dim); max-width: 640px; margin: 0 0 28px; }
 .hero .actions { display: flex; gap: 12px; }

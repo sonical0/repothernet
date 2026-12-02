@@ -29,6 +29,9 @@ export default function (config) {
   config.addCollection("tutoriels", (api) => api.getFilteredByGlob("tutoriels/*.md").sort(parDate));
   config.addCollection("fiches", (api) => api.getFilteredByGlob("fiches/*.md").sort(parDate));
 
+  // Les n premiers éléments d'une liste (Nunjucks n'a pas ce filtre).
+  config.addFilter("head", (liste = [], n) => liste.slice(0, n));
+
   // Rattachement d'un tutoriel à l'analyse de sa CVE, et inversement.
   config.addFilter("pourCve", (pages = [], cve) => pages.filter((p) => p.data.cve === cve));
 

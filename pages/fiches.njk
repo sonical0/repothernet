@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+permalink: /fiches/
+titre: Fiches outils
+description: Les fiches outils de Repothernet — usage, commandes clés et pièges à éviter.
+---
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">// fiches outils</div>
+    <h1>Fiches outils</h1>
+    <p>Usage, commandes clés et pièges à éviter, écrits par celles et ceux qui s'en servent.</p>
+  </div>
+</section>
+<div class="wrap list">
+  <div class="tools">
+    {% for item in collections.fiches %}
+      {% include "partials/carte-fiche.njk" %}
+    {% else %}
+      <p class="empty">Aucune fiche publiée pour l'instant.</p>
+    {% endfor %}
+  </div>
+</div>

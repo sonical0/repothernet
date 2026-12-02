@@ -1,0 +1,64 @@
+---
+layout: layouts/base.njk
+permalink: /
+---
+{%- set issuesProposition = site.depot + "/issues?q=is%3Aissue%20is%3Aopen%20label%3Aproposition" -%}
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">// veille et pratique en cybersécurité, par la communauté</div>
+    <h1>Les vulnérabilités du moment, analysées par celles et ceux qui les corrigent.</h1>
+    <p>Repothernet publie des analyses de CVE, des tutoriels de correction et des fiches outils écrits par des praticiens. Chaque contenu est proposé par pull request, relu, puis publié automatiquement.</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ issuesProposition }}">Prendre un sujet</a>
+      <a class="btn" href="/contribuer/">Comment contribuer</a>
+    </div>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i>&nbsp; contribuer en 4 commandes</div>
+      <pre><span class="ps">$</span> git switch -c veille/CVE-2026-41287 dev
+<span class="ps">$</span> cp modeles/veille-cve.md veille/CVE-2026-41287.md
+<span class="ps">$</span> git commit -am "veille: analyse de CVE-2026-41287"
+<span class="ps">$</span> gh pr create --base dev --body "Closes #42"
+<span class="ok">✓ contrôles passés · relecture demandée · publication à la fusion</span></pre>
+    </div>
+  </div>
+</section>
+
+<div class="wrap grid">
+  <div>
+    <h2>Dernières analyses <a href="/veille/">Toutes les analyses →</a></h2>
+    {% for item in collections.veille | head(3) %}
+      {% include "partials/carte-analyse.njk" %}
+    {% else %}
+      <p class="empty">Aucune analyse publiée pour l'instant.</p>
+    {% endfor %}
+
+    <h2 style="margin-top:36px">Fiches outils <a href="/fiches/">Toutes les fiches →</a></h2>
+    <div class="tools" style="margin-top:0">
+      {% for item in collections.fiches | head(3) %}
+        {% include "partials/carte-fiche.njk" %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <aside>
+    <section class="panel">
+      <h2>Sujets proposés <a href="{{ issuesProposition }}">Tout voir →</a></h2>
+      <div class="sub">Chaque matin, un robot lit les avis du CERT-FR et ouvre une issue <code>proposition</code> par nouvelle CVE. À vous d'en faire une analyse.</div>
+      <a class="foot" href="{{ issuesProposition }}" style="display:block">Prendre un sujet sur GitHub →</a>
+    </section>
+
+    <section class="panel">
+      <h2>Contribuer</h2>
+      <ol class="steps">
+        <li><span><b>Choisir un sujet</b> parmi les issues <code>proposition</code> et commenter <code>/prendre</code>.</span></li>
+        <li><span><b>Rédiger</b> à partir du modèle, sur une branche créée depuis <code>dev</code>.</span></li>
+        <li><span><b>Ouvrir la pull request</b> avec <code>Closes #n</code> : les contrôles automatiques tournent.</span></li>
+        <li><span><b>Relecture</b>, puis fusion dans <code>dev</code> (recette) et publication sur le site.</span></li>
+      </ol>
+      <div class="stats">
+        <div><div class="n">{{ collections.veille.length }}</div><div class="l">analyses publiées</div></div>
+        <div><div class="n">{{ collections.veille | contributeurs(collections.tutoriels, collections.fiches) }}</div><div class="l">contributeurs</div></div>
+      </div>
+    </section>
+  </aside>
+</div>
