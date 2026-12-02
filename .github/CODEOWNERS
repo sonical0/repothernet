@@ -1,0 +1,5 @@
+# Relecteurs demandés d'office sur chaque PR (README, « Modération », option 2).
+# Bloquant si la protection de branche exige la relecture des « Code Owners ».
+/veille/    @sonical0 @Womanarchy
+/tutoriels/ @sonical0 @Womanarchy
+/fiches/    @sonical0 @Womanarchy
