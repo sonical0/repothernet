@@ -52,9 +52,11 @@ export default function (config) {
     return p ? texte(p[1]) : "";
   });
 
-  // Première ligne du premier bloc de code d'une fiche (la commande mise en avant).
+  // Première ligne du premier bloc de code de la section « Commandes clés » d'une fiche
+  // (à défaut, du premier bloc de code), sans son commentaire : la commande mise en avant.
   config.addFilter("premiereCommande", (html = "") => {
-    const code = html.match(/<pre><code[^>]*>([\s\S]*?)<\/code><\/pre>/);
+    const debut = html.search(/<h2[^>]*>Commandes clés<\/h2>/);
+    const code = html.slice(Math.max(debut, 0)).match(/<pre><code[^>]*>([\s\S]*?)<\/code><\/pre>/);
     return code ? code[1].split("\n")[0].replace(/\s+#.*$/, "") : "";
   });
 

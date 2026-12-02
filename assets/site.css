@@ -161,12 +161,12 @@ a.tool:hover { border-color: var(--line-strong); }
 .page-head { padding: 44px 0 28px; border-bottom: 1px solid var(--line); }
 .page-head h1 { font-size: 32px; line-height: 1.15; letter-spacing: -.02em; font-weight: 650; margin: 10px 0 8px; }
 .page-head p { color: var(--ink-dim); margin: 0; max-width: 680px; }
-.list { padding: 32px 0 56px; }
+.list { padding-top: 32px; padding-bottom: 56px; }
 .list .tools { margin-top: 0; }
 .empty { color: var(--ink-faint); border: 1px dashed var(--line-strong); border-radius: 8px; padding: 18px 20px; }
 
 /* Pages de contenu */
-.doc { display: grid; grid-template-columns: 1fr 300px; gap: 40px; padding: 36px 0 56px; }
+.doc { display: grid; grid-template-columns: 1fr 300px; gap: 40px; padding-top: 36px; padding-bottom: 56px; }
 .doc > * { min-width: 0; }
 .crumbs { font-family: var(--mono); font-size: 12px; color: var(--ink-faint); }
 .crumbs a { color: var(--accent); }
