@@ -4,6 +4,7 @@ outil: wireshark
 auteur: kbenali
 date: 2026-11-18
 categorie: reseau
+domaines: ["Réseau", "TLS"]
 sources:
   - https://www.wireshark.org/docs/
 ---

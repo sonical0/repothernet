@@ -4,6 +4,7 @@ outil: nmap
 auteur: mlefevre
 date: 2026-11-20
 categorie: reseau
+domaines: ["Réseau"]
 sources:
   - https://nmap.org/book/man.html
 ---
