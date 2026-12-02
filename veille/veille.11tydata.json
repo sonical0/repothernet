@@ -1,1 +1,1 @@
-{ "layout": "layouts/analyse.njk" }
+{ "layout": "layouts/analyse.njk", "rubrique": "CVE" }

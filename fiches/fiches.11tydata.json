@@ -1,1 +1,1 @@
-{ "layout": "layouts/fiche.njk" }
+{ "layout": "layouts/fiche.njk", "rubrique": "Fiche outil" }

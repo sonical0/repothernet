@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+permalink: /domaines/
+titre: Domaines
+description: Les contenus de Repothernet classés par domaine technique (Apache, PHP, nginx…).
+---
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">// domaines</div>
+    <h1>Domaines</h1>
+    <p>Les technologies touchées par les analyses, tutoriels et fiches. Un contenu peut relever de plusieurs domaines.</p>
+  </div>
+</section>
+<div class="wrap list">
+  <div class="domaines">
+    {% for d in collections.domaines %}
+      <a href="/domaines/{{ d.slug }}/">{{ d.nom }}<span class="n">{{ d.pages.length }}</span></a>
+    {% else %}
+      <p class="empty">Aucun domaine pour l'instant.</p>
+    {% endfor %}
+  </div>
+</div>

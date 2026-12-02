@@ -29,6 +29,21 @@ export default function (config) {
   config.addCollection("tutoriels", (api) => api.getFilteredByGlob("tutoriels/*.md").sort(parDate));
   config.addCollection("fiches", (api) => api.getFilteredByGlob("fiches/*.md").sort(parDate));
 
+  // Domaines (tags secondaires : Apache, PHP, nginx…) : un domaine par valeur distincte du champ
+  // « domaines » des contenus, avec la liste de ses contenus. Sert à générer une page par domaine.
+  config.addCollection("domaines", (api) => {
+    const slugify = config.getFilter("slugify");
+    const parSlug = new Map();
+    for (const page of api.getFilteredByGlob(["veille/*.md", "tutoriels/*.md", "fiches/*.md"]).sort(parDate)) {
+      for (const nom of page.data.domaines ?? []) {
+        const slug = slugify(nom);
+        if (!parSlug.has(slug)) parSlug.set(slug, { nom, slug, pages: [] });
+        parSlug.get(slug).pages.push(page);
+      }
+    }
+    return [...parSlug.values()].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  });
+
   // Les n premiers éléments d'une liste (Nunjucks n'a pas ce filtre).
   config.addFilter("head", (liste = [], n) => liste.slice(0, n));
 

@@ -7,8 +7,10 @@ layout: layouts/base.njk
     <div class="crumbs"><a href="/veille/">Veille CVE</a> / {% if analyse %}<a href="{{ analyse.url }}">{{ cve }}</a>{% else %}{{ cve }}{% endif %} / tutoriel {{ environnement }}</div>
     <h1>{{ titre }}</h1>
     <div class="meta">
+      <span class="rub">{{ rubrique }}</span>
       <span class="cve">{{ cve }}</span>
       <span class="tag">{{ environnement }}</span>
+      {% set liste = domaines %}{% include "partials/domaines.njk" %}
       <span>par @{{ auteur }} · <time datetime="{{ page.date | dateIso }}">{{ page.date | dateFr }}</time> · {{ content | lecture }} min</span>
     </div>
     <div class="prose">
@@ -22,6 +24,7 @@ layout: layouts/base.njk
       <dl>
         <dt>Environnement</dt><dd>{{ environnement }}</dd>
         <dt>Testé sur</dt><dd>{{ teste_sur }}</dd>
+        {% if domaines %}<dt>Domaines</dt><dd>{% set liste = domaines %}{% include "partials/domaines.njk" %}</dd>{% endif %}
         {% include "partials/sources.njk" %}
       </dl>
       {% if analyse %}

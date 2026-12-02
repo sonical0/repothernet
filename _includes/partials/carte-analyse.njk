@@ -1,10 +1,11 @@
 {#- Carte d'une analyse de CVE. Attend la variable « item » (page de la collection veille). -#}
 <a class="card" href="{{ item.url }}">
   <div class="meta">
+    <span class="rub">CVE</span>
     <span class="cve">{{ item.data.cve }}</span>
     <span class="sev {{ item.data.gravite | classeGravite }}">{{ item.data.gravite }}</span>
     {% if item.data.exploitee == "oui" %}<span class="tag exp">exploitée</span>{% endif %}
-    <span class="tag">{{ item.data.environnement }}</span>
+    {% for d in item.data.domaines %}<span class="tag dom">{{ d }}</span>{% endfor %}
     <time datetime="{{ item.date | dateIso }}">· {{ item.date | dateFr }}</time>
   </div>
   <h3>{{ item.data.titre }}</h3>

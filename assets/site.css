@@ -197,3 +197,14 @@ a.tool:hover { border-color: var(--line-strong); }
   .doc { grid-template-columns: 1fr; }
   .page-head h1, .doc h1 { font-size: 26px; }
 }
+
+/* Catégorie principale (type de contenu) et domaines (tags secondaires) */
+.rub { font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--accent-ink); background: var(--accent); border-radius: 4px; padding: 1px 7px; }
+.tag.dom { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+a.tag.dom:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.tool .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.facts dd .tag.dom { display: inline-block; margin: 0 4px 4px 0; }
+.domaines { display: flex; flex-wrap: wrap; gap: 10px; }
+.domaines a { border: 1px solid var(--line); border-radius: 8px; background: var(--bg-2); padding: 10px 14px; font-family: var(--mono); font-size: 14px; }
+.domaines a:hover { border-color: var(--accent); }
+.domaines .n { color: var(--ink-faint); margin-left: 6px; font-size: 12px; }

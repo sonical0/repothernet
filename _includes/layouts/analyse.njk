@@ -7,10 +7,11 @@ layout: layouts/base.njk
     <div class="crumbs"><a href="/veille/">Veille CVE</a> / {{ cve }}</div>
     <h1>{{ titre }}</h1>
     <div class="meta">
+      <span class="rub">{{ rubrique }}</span>
       <span class="cve">{{ cve }}</span>
       <span class="sev {{ gravite | classeGravite }}">{{ gravite }}</span>
       {% if exploitee == "oui" %}<span class="tag exp">exploitée</span>{% endif %}
-      <span class="tag">{{ environnement }}</span>
+      {% set liste = domaines %}{% include "partials/domaines.njk" %}
       <span>par @{{ auteur }} · <time datetime="{{ page.date | dateIso }}">{{ page.date | dateFr }}</time> · {{ content | lecture }} min</span>
     </div>
     <div class="prose">
@@ -27,6 +28,7 @@ layout: layouts/base.njk
         <dt>Exploitée dans la nature</dt><dd>{{ exploitee }}</dd>
         <dt>Environnement</dt><dd>{{ environnement }}</dd>
         {% if produits %}<dt>Produits touchés</dt><dd>{{ produits | join(", ") }}</dd>{% endif %}
+        {% if domaines %}<dt>Domaines</dt><dd>{% set liste = domaines %}{% include "partials/domaines.njk" %}</dd>{% endif %}
         {% include "partials/sources.njk" %}
       </dl>
     </section>

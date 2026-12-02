@@ -18,6 +18,7 @@
     <nav class="main" aria-label="Navigation principale">
       <a href="/veille/"{% if page.url.startsWith("/veille/") or page.url.startsWith("/tutoriels/") %} class="on" aria-current="page"{% endif %}>Veille CVE</a>
       <a href="/fiches/"{% if page.url.startsWith("/fiches/") %} class="on" aria-current="page"{% endif %}>Fiches outils</a>
+      <a href="/domaines/"{% if page.url.startsWith("/domaines/") %} class="on" aria-current="page"{% endif %}>Domaines</a>
       <a href="{{ issuesProposition }}">Sujets proposés</a>
       <a href="/contribuer/"{% if page.url == "/contribuer/" %} class="on" aria-current="page"{% endif %}>Contribuer</a>
     </nav>

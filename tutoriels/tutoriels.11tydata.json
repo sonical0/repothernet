@@ -1,1 +1,1 @@
-{ "layout": "layouts/tutoriel.njk" }
+{ "layout": "layouts/tutoriel.njk", "rubrique": "Tutoriel" }
