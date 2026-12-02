@@ -138,6 +138,19 @@ DeepSeek et Gemini ont été retenus pour leur offre gratuite ; un **modèle loc
 - Hébergement : GitHub Pages
 - Lecture des flux d'avis de sécurité : reprise du module de lecture RSS de *veille-aggregator*, un projet personnel d'un membre de l'équipe
 
+### Générer le site en local
+
+Prérequis : Node.js 22 ou plus récent.
+
+```bash
+npm ci            # installe Eleventy (version figée dans package-lock.json)
+npm run serve     # génère le site et le sert sur http://localhost:8080, rechargé à chaque modification
+npm run build     # génère le site dans _site/
+npm run check     # vérifie que tout se génère, sans rien écrire
+```
+
+Les contenus sont dans `veille/`, `tutoriels/` et `fiches/` ; les gabarits dans `_includes/`, les pages fixes dans `pages/`, le style et le thème dans `assets/`. Le préfixe des liens se règle par la variable `PATH_PREFIX` (`/repothernet/` en production, `/repothernet/recette/` en recette) ; en local, il vaut `/`.
+
 ## Crédits
 
 - Alexandre AS
