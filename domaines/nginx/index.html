@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nginx · Repothernet</title>
+<meta name="description" content="Analyses de CVE, tutoriels et fiches outils du domaine nginx.">
+<link rel="stylesheet" href="/repothernet/assets/site.css">
+<script src="/repothernet/assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/repothernet/"><span class="p">~/</span>repothernet<span class="cur"></span></a>
+    <nav class="main" aria-label="Navigation principale">
+      <a href="/repothernet/veille/">Veille CVE</a>
+      <a href="/repothernet/fiches/">Fiches outils</a>
+      <a href="/repothernet/domaines/" class="on" aria-current="page">Domaines</a>
+      <a href="https://github.com/sonical0/repothernet/issues?q=is%3Aissue%20is%3Aopen%20label%3Aproposition">Sujets proposés</a>
+      <a href="/repothernet/contribuer/">Contribuer</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Basculer entre le mode clair et le mode sombre" title="Mode clair / sombre" style="margin-left:auto">
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"></path></svg>
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"></path></svg>
+      <span class="lbl">thème</span>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow"><a href="/repothernet/domaines/">// domaines</a></div>
+    <h1>nginx</h1>
+    <p>1 contenu, du plus récent au plus ancien.</p>
+  </div>
+</section>
+<div class="wrap list">
+  
+    <a class="card" href="/repothernet/veille/CVE-2026-37720/">
+  <div class="meta">
+    <span class="rub">CVE</span>
+    <span class="cve">CVE-2026-37720</span>
+    <span class="sev high">haute</span>
+    <span class="tag dom">PHP</span><span class="tag dom">Apache</span><span class="tag dom">nginx</span><span class="tag dom">CMS</span>
+    <time datetime="2026-11-21">· 21 nov. 2026</time>
+  </div>
+  <h3>CVE-2026-37720 : désérialisation dans le CMS Pagekit, le correctif casse les extensions</h3>
+  <p>Le CMS désérialise sans contrôle un cookie de préférences, ce qui permet à un visiteur non authentifié d&#39;exécuter du code PHP sur le serveur. Le correctif de l&#39;éditeur ferme la faille mais change l&#39;API des extensions : sur un parc de 40 sites, un tiers ne s&#39;affichait plus après la mise à jour.</p>
+</a>
+
+  
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Repothernet · contenus sous licence CC BY-SA 4.0</span>
+    <a href="https://github.com/sonical0/repothernet">Dépôt GitHub</a>
+    <a href="https://github.com/sonical0/repothernet/blob/dev/README.md#modération-des-contributions">Politique de modération</a>
+    <span class="right">généré par Eleventy · publié par GitHub Actions</span>
+  </div>
+</footer>
+</body>
+</html>

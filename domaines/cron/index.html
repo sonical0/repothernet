@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cron · Repothernet</title>
+<meta name="description" content="Analyses de CVE, tutoriels et fiches outils du domaine cron.">
+<link rel="stylesheet" href="/repothernet/assets/site.css">
+<script src="/repothernet/assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/repothernet/"><span class="p">~/</span>repothernet<span class="cur"></span></a>
+    <nav class="main" aria-label="Navigation principale">
+      <a href="/repothernet/veille/">Veille CVE</a>
+      <a href="/repothernet/fiches/">Fiches outils</a>
+      <a href="/repothernet/domaines/" class="on" aria-current="page">Domaines</a>
+      <a href="https://github.com/sonical0/repothernet/issues?q=is%3Aissue%20is%3Aopen%20label%3Aproposition">Sujets proposés</a>
+      <a href="/repothernet/contribuer/">Contribuer</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Basculer entre le mode clair et le mode sombre" title="Mode clair / sombre" style="margin-left:auto">
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"></path></svg>
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"></path></svg>
+      <span class="lbl">thème</span>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow"><a href="/repothernet/domaines/">// domaines</a></div>
+    <h1>cron</h1>
+    <p>2 contenus, du plus récent au plus ancien.</p>
+  </div>
+</section>
+<div class="wrap list">
+  
+    <a class="card" href="/repothernet/tutoriels/CVE-2026-39104-linux/">
+  <div class="meta">
+    <span class="rub">Tutoriel</span>
+    <span class="cve">CVE-2026-39104</span>
+    
+    <span class="tag dom">Linux</span><span class="tag dom">Debian</span><span class="tag dom">cron</span>
+    <time datetime="2026-11-27">· 27 nov. 2026</time>
+  </div>
+  <h3>Corriger CVE-2026-39104 sur Debian</h3>
+  <p>Analyse liée : veille/CVE-2026-39104.md . Il faut un accès root (ou sudo ). La mise à jour ne coupe aucun service, sauf les tâches planifiées pendant les quelques secondes du redémarrage de cron.</p>
+</a>
+
+  
+    <a class="card" href="/repothernet/veille/CVE-2026-39104/">
+  <div class="meta">
+    <span class="rub">CVE</span>
+    <span class="cve">CVE-2026-39104</span>
+    <span class="sev high">haute</span>
+    <span class="tag dom">Linux</span><span class="tag dom">cron</span>
+    <time datetime="2026-11-25">· 25 nov. 2026</time>
+  </div>
+  <h3>CVE-2026-39104 : élévation de privilèges par le planificateur cronie</h3>
+  <p>Une mauvaise vérification des droits sur les fichiers de /etc/cron.d/ permet à un utilisateur local de faire exécuter une tâche avec les droits root. L&#39;attaquant doit déjà disposer d&#39;un compte sur la machine, mais la vulnérabilité transforme n&#39;importe quel accès limité en contrôle total.</p>
+</a>
+
+  
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Repothernet · contenus sous licence CC BY-SA 4.0</span>
+    <a href="https://github.com/sonical0/repothernet">Dépôt GitHub</a>
+    <a href="https://github.com/sonical0/repothernet/blob/dev/README.md#modération-des-contributions">Politique de modération</a>
+    <span class="right">généré par Eleventy · publié par GitHub Actions</span>
+  </div>
+</footer>
+</body>
+</html>
