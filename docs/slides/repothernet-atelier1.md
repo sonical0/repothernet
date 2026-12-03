@@ -59,7 +59,7 @@ Note: Même circuit pour les trois contributions : analyse de CVE, tutoriel de c
 ::: cols
 ### Avis de la communauté
 - Note de 1 à 5 et commentaires sur chaque page
-- Stockés dans les GitHub Discussions, affichés par giscus : le site reste statique
+- Prévu : GitHub Discussions affichées par giscus, le site reste statique
 - Une remarque qui demande une correction devient une PR
 +++
 ### Organisation des branches
@@ -67,7 +67,7 @@ Note: Même circuit pour les trois contributions : analyse de CVE, tutoriel de c
 - `dev` : la recette, cible de toutes les PR
 - `veille/CVE-AAAA-NNNN` : une branche par CVE
 - `tutoriel/CVE-…-environnement`, `fiche/nom-outil`
-- Prévisualisation de chaque PR avant fusion
+- Recette publiée à chaque fusion dans `dev`
 :::
 
 Note: Idées de Tristan : les tutoriels notés et commentés, l'organisation des branches par CVE. Les notes alimentent aussi le score de la communauté, côté modération.
@@ -127,6 +127,8 @@ Note: Le contenu d'exemple est fictif. Le Markdown des contributions n'est pas i
 - PR `dev` → `main` : même circuit, à la racine
 :::
 
+- **En ligne** : `sonical0.github.io/repothernet/` et `…/recette/`
+
 Note: Six workflows : publier (push main/dev, génère et publie), controles (PR de contenu : vérifications et génération à blanc), commandes (/prendre, /relu), robot-cert-fr (chaque matin), etiqueter (labels par dossier), labels (création des labels). Historisation : chaque publication est un commit de gh-pages, on retrouve toute version publiée. Actions épinglées par SHA, droits minimaux par workflow. Deux autres workflows : étiquetage des PR par dossier, création des labels.
 
 ---
@@ -141,7 +143,7 @@ Note: Six workflows : publier (push main/dev, génère et publie), controles (PR
 - Liens morts, source officielle
 - Secrets **bloquants** ; données personnelles et mots signalés
 - Labels automatiques, `CODEOWNERS`
-- Robot CERT-FR : 10 sujets par jour
+- Robot CERT-FR : 10 sujets par jour, déjà 10 issues ouvertes
 +++
 ### Non intégrés, et pourquoi
 - **Relecteur LLM** et score de qualité : clé en secret, quotas, PR de fork sans secrets
@@ -172,17 +174,14 @@ Note: Autres points : l'adresse du CERT-FR a changé (cert.ssi.gouv.fr vers cert
 
 @dark
 ^ Démo et suite
-## Deux skills, un site en ligne, une communauté à ouvrir
+## Le site est en ligne, la communauté peut contribuer
 
-::: cards
-### contribuer-veille-cve
-Procédure en 9 étapes, règles de gravité, liste de contrôle.
+::: cols
+- **Site** : `sonical0.github.io/repothernet/`
+- **Skills** : `contribuer-veille-cve`, `moderer-contribution`
+- **Suite** : giscus et score de la communauté, relecteur LLM
 +++
-### moderer-contribution
-Contrôles, grille de relecture, six réponses types.
-+++
-### Prochaine étape
-giscus et score de la communauté, relecteur LLM.
+!qr https://sonical0.github.io/repothernet/ Le site en direct
 :::
 
 Note: Site : https://sonical0.github.io/repothernet/ (recette : /recette/). Démo : une issue proposée par le robot, /prendre, une PR avec une erreur volontaire (contrôles en échec, label corrections), correction, /relu, fusion, recette mise à jour.
