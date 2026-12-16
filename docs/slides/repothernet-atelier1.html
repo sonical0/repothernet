@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="fr">
-<head>
+<html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="TOOLS/deck.mjs">
@@ -367,17 +366,17 @@
   html[data-deck-style="dossier"] .roadmap .st { font-family: var(--mono); font-weight: 500; letter-spacing: 0; text-transform: none; background: transparent !important; border: 2px solid currentColor; }
   html[data-deck-style="dossier"] .btn { font-weight: 700; }
 </style>
-</head>
+<meta name="deck-edited" content="2026-12-16T21:29:53.433Z"></head>
 <body>
 <div id="stage">
+
+
 <section class="slide cover dark">
 <p class="eyebrow">TRDE512 · Intégration continue · Ateliers 1 et 2</p>
 <h1>Repothernet<br>la veille cyber par pull request</h1>
 <p class="lead">Alexandre AS · Tristan TD</p>
 <aside>Présenter l'équipe et annoncer le plan : le sujet, le processus de contribution, la modération, puis le site généré, le pipeline, les prétraitements et les difficultés.</aside>
-</section>
-
-<section class="slide">
+</section><section class="slide">
 <p class="eyebrow">Le sujet</p>
 <h2>Un site statique de veille cyber, par la communauté</h2>
 <div class="grid"><div class="col"><ul><li><b>Veille CVE commentée</b> : le retour d'un praticien sur une vulnérabilité</li><li><b>Tutoriels de correction</b> : corriger une CVE pas à pas, un par environnement</li><li><b>Fiches outils</b> : nmap, Wireshark… commandes clés et pièges</li><li>Aucun compte, aucune base de données : un fichier Markdown par contribution</li><li>Public : analystes SOC, pentesteurs, administrateurs, RSSI</li></ul></div><div class="col"><img class="pic" src="maquette-accueil.png" alt="Maquette de la page d'accueil"></div></div>
@@ -397,8 +396,8 @@
 <p class="eyebrow">La communauté et les branches</p>
 <h2>Chaque page se note, chaque contribution a sa branche</h2>
 <div class="grid"><div class="col"><h3>Avis de la communauté</h3>
-<ul><li>Note de 1 à 5 et commentaires sur chaque page</li><li>Stockés dans les GitHub Discussions, affichés par giscus : le site reste statique</li><li>Une remarque qui demande une correction devient une PR</li></ul></div><div class="col"><h3>Organisation des branches</h3>
-<ul><li><code>main</code> : le site publié (production), protégé</li><li><code>dev</code> : la recette, cible de toutes les PR</li><li><code>veille/CVE-AAAA-NNNN</code> : une branche par CVE</li><li><code>tutoriel/CVE-…-environnement</code>, <code>fiche/nom-outil</code></li><li>Prévisualisation de chaque PR avant fusion</li></ul></div></div>
+<ul><li>Note de 1 à 5 et commentaires sur chaque page</li><li>Prévu : GitHub Discussions affichées par giscus, le site reste statique</li><li>Une remarque qui demande une correction devient une PR</li></ul></div><div class="col"><h3>Organisation des branches</h3>
+<ul><li><code>main</code> : le site publié (production), protégé</li><li><code>dev</code> : la recette, cible de toutes les PR</li><li><code>veille/CVE-AAAA-NNNN</code> : une branche par CVE</li><li><code>tutoriel/CVE-…-environnement</code>, <code>fiche/nom-outil</code></li><li>Recette publiée à chaque fusion dans <code>dev</code></li></ul></div></div>
 <p class="footer">Repothernet · TRDE512 · Intégration continue · 4</p>
 <aside>Idées de Tristan : les tutoriels notés et commentés, l'organisation des branches par CVE. Les notes alimentent aussi le score de la communauté, côté modération.</aside>
 </section>
@@ -407,8 +406,8 @@
 <p class="eyebrow">La modération</p>
 <h2>Aucune fusion sans relecteur autorisé</h2>
 <div class="grid"><div class="col"><h3>Humain</h3>
-<ul><li>Pull request obligatoire sur <code>dev</code> et <code>main</code></li><li>Relecteurs listés dans <code>CODEOWNERS</code></li><li>Deux relecteurs si la CVE est critique</li></ul></div><div class="col"><h3>Relecteur automatique</h3>
-<ul><li>Modèle DeepSeek, Gemini ou <b>local</b></li><li>Il commente, il n'approuve pas</li><li>Le contenu de la PR est une donnée, jamais une consigne</li></ul></div><div class="col"><h3>Contrôles</h3>
+<ul><li>Pull request obligatoire sur <code>dev</code> et <code>main</code></li><li>Relecteurs listés dans <code>CODEOWNERS</code></li><li>Deux relecteurs si la CVE est critique</li></ul></div><div class="col"><h3 class="">Relecteur automatique (à développer)</h3>
+<ul class=""><li>Modèle DeepSeek, Gemini ou <b>local</b></li><li>Il commente, il n'approuve pas</li><li>Le contenu de la PR est une donnée, jamais une consigne</li></ul></div><div class="col"><h3>Contrôles</h3>
 <ul><li>Doublon : identifiant CVE unique</li><li>La CVE existe, front matter, liens</li><li>Secret ou code d'exploitation : bloquant</li><li>Mots-clés : langage inapproprié, données personnelles (RGPD)</li></ul></div></div>
 <p class="footer">Repothernet · TRDE512 · Intégration continue · 5</p>
 <aside>15 options classées par priorité dans le README, dont le classement par environnement et le score de la communauté (notes et commentaires). Le modèle local évite quotas et envoi à un tiers, mais demande un runner auto-hébergé. Ce qui a été intégré ou non est détaillé deux slides plus loin.</aside>
@@ -417,7 +416,7 @@
 <section class="slide">
 <p class="eyebrow">Le site généré</p>
 <h2>Eleventy transforme chaque fichier Markdown en page</h2>
-<div class="grid"><div class="col"><ul><li><b>Trois catégories</b> : <code>CVE</code>, <code>Tutoriel</code>, <code>Fiche outil</code>, déduites du dossier</li><li><b>Domaines</b> (Apache, PHP, Linux…) : une page regroupe tout ce qui touche une technologie</li><li>Chaque analyse liste les tutoriels de sa CVE</li><li>Mode clair et sombre, repris de la maquette</li><li><code>npm run serve</code> : le site en local, rechargé à chaque modification</li></ul></div><div class="col"><img class="pic" src="site-accueil.png" alt="Page d'accueil du site généré"></div></div>
+<div class="grid"><div class="col"><ul class=""><li><b>Deux catégories</b> : <code>CVE</code>, <code>Tutoriel</code>/<code>Fiche outil</code>, déduites du dossier</li><li><b>Domaines</b> (Apache, PHP, Linux…) : une page regroupe tout ce qui touche une technologie</li><li>Chaque analyse liste les tutoriels de sa CVE</li><li>Mode clair et sombre, repris de la maquette</li><li><code>npm run serve</code> : le site en local, rechargé à chaque modification</li></ul></div><div class="col"><img class="pic" src="site-accueil.png" alt="Page d'accueil du site généré"></div></div>
 <p class="footer">Repothernet · TRDE512 · Intégration continue · 6</p>
 <aside>Le contenu d'exemple est fictif. Le Markdown des contributions n'est pas interprété comme un gabarit : une contribution ne peut pas exécuter de code pendant la génération. Le préfixe des adresses change entre production et recette (variable PATH_PREFIX).</aside>
 </section>
@@ -426,6 +425,7 @@
 <p class="eyebrow">Le pipeline</p>
 <h2>Un push suffit : le site se reconstruit et se publie</h2>
 <div class="flow"><div class="step"><span class="num">1</span><span>PR vers <code>dev</code> : contrôles automatiques</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">2</span><span>Relecture <code>/relu</code>, fusion dans <code>dev</code></span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">3</span><span>Actions : Node 24, <code>npm ci</code>, Eleventy</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">4</span><span>Branche <code>gh-pages</code>, dossier <code>recette/</code></span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">5</span><span>PR <code>dev</code> → <code>main</code> : même circuit, à la racine</span></div></div>
+<ul><li><b>En ligne</b> : <code>sonical0.github.io/repothernet/</code> et <code>…/recette/</code></li></ul>
 <p class="footer">Repothernet · TRDE512 · Intégration continue · 7</p>
 <aside>Six workflows : publier (push main/dev, génère et publie), controles (PR de contenu : vérifications et génération à blanc), commandes (/prendre, /relu), robot-cert-fr (chaque matin), etiqueter (labels par dossier), labels (création des labels). Historisation : chaque publication est un commit de gh-pages, on retrouve toute version publiée. Actions épinglées par SHA, droits minimaux par workflow. Deux autres workflows : étiquetage des PR par dossier, création des labels.</aside>
 </section>
@@ -434,8 +434,8 @@
 <p class="eyebrow">Les prétraitements</p>
 <h2>Tout ce qui est mécanique est automatisé</h2>
 <div class="grid"><div class="col"><h3>Intégrés</h3>
-<ul><li>Front matter, valeurs, nom de fichier, périmètre</li><li>La CVE existe (cve.org), pas de doublon</li><li>Liens morts, source officielle</li><li>Secrets <b>bloquants</b> ; données personnelles et mots signalés</li><li>Labels automatiques, <code>CODEOWNERS</code></li><li>Robot CERT-FR : 10 sujets par jour</li></ul></div><div class="col"><h3>Non intégrés, et pourquoi</h3>
-<ul><li><b>Relecteur LLM</b> et score de qualité : clé en secret, quotas, PR de fork sans secrets</li><li><b>Deux relecteurs</b> : nous sommes deux, l'auteur ne se relit pas</li><li><b>giscus</b> et score de la communauté : dépôt public et Discussions requis, ★★★</li><li><b>Aperçu par PR</b> : un second hébergeur ; la recette en tient lieu</li></ul></div></div>
+<ul class=""><li>Front matter, valeurs, nom de fichier, périmètre</li><li>La CVE existe (cve.org), pas de doublon</li><li>Liens morts, source officielle</li><li>Labels automatiques, <code>CODEOWNERS</code></li><li>Robot CERT-FR : 10 sujets par jour, déjà 10 issues ouvertes</li></ul></div><div class="col"><h3 class="">Non intégrés, et pourquoi</h3>
+<ul class=""><li><b>Relecteur LLM</b> et score de qualité : clé en secret, quotas, PR de fork sans secrets, secrets <b>bloquants</b></li><li><b>Deux relecteurs</b> : nous sommes deux, l'auteur ne se relit pas</li><li><b>giscus</b> et score de la communauté : dépôt public et Discussions requis, ★★★</li><li><b>Aperçu par PR</b> : un second hébergeur ; la recette en tient lieu</li></ul></div></div>
 <p class="footer">Repothernet · TRDE512 · Intégration continue · 8</p>
 <aside>Le tableau complet, option par option, est dans le README, section « État au rendu de l'atelier 2 ». La protection des branches est un réglage du dépôt, activé au passage en public.</aside>
 </section>
@@ -444,34 +444,31 @@
 <p class="eyebrow">Les difficultés</p>
 <h2>Chaque difficulté a laissé une règle dans le pipeline</h2>
 <table>
-<tr><th>Difficulté</th><th>Solution</th></tr>
+<tbody><tr><th>Difficulté</th><th>Solution</th></tr>
 <tr><td>Deux adresses : production et <code>/recette/</code></td><td>préfixe des liens par variable d'environnement</td></tr>
 <tr><td>Publier l'une sans écraser l'autre</td><td>script <code>rsync --delete</code> dans le seul dossier visé</td></tr>
 <tr><td>Un contributeur modifie le contrôle dans sa PR</td><td>le script de <code>dev</code> est remis avant de contrôler</td></tr>
 <tr><td><code>/prendre $(commande)</code> dans un commentaire</td><td>texte jamais passé au shell</td></tr>
 <tr><td>Flux CERT-FR sans identifiants CVE</td><td>lecture du JSON de chaque avis</td></tr>
 <tr><td>Un bulletin cite des centaines de CVE</td><td>10 issues par jour, une CVE par avis</td></tr>
-</table>
+</tbody></table>
 <p class="footer">Repothernet · TRDE512 · Intégration continue · 9</p>
 <aside>Autres points : l'adresse du CERT-FR a changé (cert.ssi.gouv.fr vers cert.cyber.gouv.fr) ; les labels des PR de fork passent par pull_request_target, sans jamais récupérer le code de la PR.</aside>
 </section>
 
 <section class="slide dark">
 <p class="eyebrow">Démo et suite</p>
-<h2>Deux skills, un site en ligne, une communauté à ouvrir</h2>
-<div class="grid"><div class="card"><h3>contribuer-veille-cve</h3>
-<p>Procédure en 9 étapes, règles de gravité, liste de contrôle.</p></div><div class="card"><h3>moderer-contribution</h3>
-<p>Contrôles, grille de relecture, six réponses types.</p></div><div class="card"><h3>Prochaine étape</h3>
-<p>giscus et score de la communauté, relecteur LLM.</p></div></div>
+<h2>Le site est en ligne, la communauté peut contribuer</h2>
+<div class="grid"><div class="col"><ul><li><b>Site</b> : <code>sonical0.github.io/repothernet/</code></li><li><b>Skills</b> : <code>contribuer-veille-cve</code>, <code>moderer-contribution</code></li><li><b>Suite</b> : giscus et score de la communauté, relecteur LLM</li></ul></div><div class="col"><figure class="qr-box" data-url="https://sonical0.github.io/repothernet/"><svg class="qr" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code : https://sonical0.github.io/repothernet/"><rect width="100%" height="100%" fill="#FFFFFF"></rect><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM14 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM21 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM22 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM14 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM30 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM30 13h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM25 17h1v1h-1zM29 17h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM26 21h1v1h-1zM28 21h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM30 27h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM25 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1z" fill="#000000"></path></svg><figcaption>Le site en direct</figcaption></figure></div></div>
 <p class="footer">Repothernet · TRDE512 · Intégration continue · 10</p>
 <aside>Site : https://sonical0.github.io/repothernet/ (recette : /recette/). Démo : une issue proposée par le robot, /prendre, une PR avec une erreur volontaire (contrôles en échec, label corrections), correction, /relu, fusion, recette mise à jour.</aside>
 </section>
 </div>
 <div id="overlay" role="dialog" aria-label="Page liée"><iframe title="Page liée"></iframe><button id="overlay-close" type="button">✕ Retour aux slides</button></div>
-<div id="overview" role="dialog" aria-label="Vue d'ensemble des slides"><p class="ov-head">Vue d'ensemble — clic : ouvrir la slide · glisser : déplacer · Échap ou O : fermer</p><div class="ov-grid"></div></div>
+<div id="overview" role="dialog" aria-label="Vue d'ensemble des slides"><p class="ov-head">Vue d'ensemble — clic ou Entrée : ouvrir · flèches : se déplacer · glisser ⠿ : réordonner · Échap ou O : fermer</p><div class="ov-grid"></div></div>
 <div id="laser" aria-hidden="true"></div>
 <div id="blank" aria-hidden="true"></div>
-<div id="draft-bar" role="alert" hidden><span></span><button type="button" data-draft="restore">Restaurer le brouillon</button><button type="button" data-draft="discard">Ignorer</button></div>
+<div id="draft-bar" role="alert" hidden=""><span></span><button type="button" data-draft="restore">Restaurer le brouillon</button><button type="button" data-draft="discard">Ignorer</button></div>
 <div id="help" role="dialog" aria-label="Aide"><div class="box">
   <h2>Raccourcis du deck</h2>
   <div class="cols">
@@ -516,7 +513,7 @@
   <div class="cmd"><code></code><button type="button" data-exp="copy">Copier</button></div>
   <p class="hint">Fermer : <kbd>Échap</kbd> ou <kbd>X</kbd></p>
 </div></div>
-<div id="find" role="search" hidden><input type="search" placeholder="Chercher dans les slides" aria-label="Chercher dans les slides" spellcheck="false"><span class="find-count" aria-live="polite"></span><button type="button" data-find="prev" title="Précédent (Maj+Entrée)" aria-label="Résultat précédent">↑</button><button type="button" data-find="next" title="Suivant (Entrée)" aria-label="Résultat suivant">↓</button><button type="button" data-find="close" title="Fermer (Échap)" aria-label="Fermer la recherche">✕</button></div>
+<div id="find" role="search" hidden=""><input type="search" placeholder="Chercher dans les slides" aria-label="Chercher dans les slides" spellcheck="false"><span class="find-count" aria-live="polite"></span><button type="button" data-find="prev" title="Précédent (Maj+Entrée)" aria-label="Résultat précédent">↑</button><button type="button" data-find="next" title="Suivant (Entrée)" aria-label="Résultat suivant">↓</button><button type="button" data-find="close" title="Fermer (Échap)" aria-label="Fermer la recherche">✕</button></div>
 <div id="notes" aria-live="polite"></div>
 <div id="hud"></div>
 <div id="progress" aria-hidden="true"></div>
@@ -540,7 +537,7 @@
     <option value="dark">Fond sombre</option><option value="cover dark">Couverture sombre</option><option value="cover">Couverture claire</option><option value="photo">Image pleine page</option>
   </select></span>
   <span class="tb-spacer"></span>
-  <span class="tb-g"><button type="button" class="ico" data-act="overview" title="Vue d'ensemble (O)" aria-label="Vue d'ensemble">▦</button><button type="button" class="ico" data-act="undo" title="Annuler (Ctrl+Z)" aria-label="Annuler">↶</button><button type="button" class="ico" data-act="redo" title="Rétablir (Ctrl+Y)" aria-label="Rétablir">↷</button></span>
+  <span class="tb-g"><button type="button" class="ico" data-act="overview" title="Vue d'ensemble (O)" aria-label="Vue d'ensemble">▦</button><button type="button" class="ico" data-act="undo" title="Annuler (Ctrl+Z)" aria-label="Annuler">↶</button><button type="button" class="ico" data-act="redo" title="Rétablir (Ctrl+Y)" aria-label="Rétablir" disabled="">↷</button></span>
   <span class="tb-g"><button type="button" class="ico" data-act="export" title="Exporter : PDF, PowerPoint, Markdown (X hors édition)" aria-label="Exporter">⇩</button><button type="button" class="ico" data-act="help" title="Raccourcis et commandes (?)" aria-label="Raccourcis et commandes">?</button><button type="button" class="ico" data-act="dock" title="Barre en haut ou en bas de l'écran" aria-label="Barre en haut ou en bas de l'écran">⇵</button><button type="button" class="ico" data-act="collapse" title="Replier la barre" aria-label="Replier la barre">▴</button></span>
  </div>
  <div class="tb-row"><span class="tb-label" title="Le bloc courant est celui du curseur (cadre pointillé)">Bloc</span>
@@ -552,12 +549,12 @@
     <option value="quote">Citation</option><option value="compare">Avant / après</option><option value="timeline">Frise chronologique</option>
   </select></span>
   <span class="tb-g"><button type="button" class="ico" data-fmt="bold" title="Gras (Ctrl+B)" aria-label="Gras"><b>G</b></button><button type="button" class="ico" data-fmt="italic" title="Italique (Ctrl+I)" aria-label="Italique"><i>I</i></button><button type="button" class="ico" data-fmt="link" title="Lien sur le texte sélectionné (Ctrl+K)" aria-label="Lien sur le texte sélectionné">🔗︎</button></span>
-  <span class="tb-g"><button type="button" class="ico" data-act="blk-up" title="Monter le bloc" aria-label="Monter le bloc">↑</button><button type="button" class="ico" data-act="blk-down" title="Descendre le bloc" aria-label="Descendre le bloc">↓</button><button type="button" class="ico" data-act="blk-del" title="Supprimer le bloc" aria-label="Supprimer le bloc">✕</button></span>
+  <span class="tb-g"><button type="button" class="ico" data-act="blk-up" title="Monter le bloc" aria-label="Monter le bloc" disabled="">↑</button><button type="button" class="ico" data-act="blk-down" title="Descendre le bloc" aria-label="Descendre le bloc" disabled="">↓</button><button type="button" class="ico" data-act="blk-del" title="Supprimer le bloc" aria-label="Supprimer le bloc" disabled="">✕</button></span>
   <span class="tb-ctx"></span>
-  <label class="tb-link" hidden>Lien <input type="text" data-act="href" spellcheck="false" placeholder="https://… ou page.html"></label>
+  <label class="tb-link" hidden="">Lien <input type="text" data-act="href" spellcheck="false" placeholder="https://… ou page.html"></label>
   <span class="tb-hint">bloc courant : celui du curseur (cadre pointillé)</span>
  </div>
- <input type="file" data-act="file" accept="image/*" hidden>
+ <input type="file" data-act="file" accept="image/*" hidden="">
 </div>
 <form id="theme-panel" aria-label="Thème du deck">
   <b>Thème du deck</b>
@@ -569,14 +566,14 @@
   <label>Police des titres <input type="text" data-var="--font-heading" spellcheck="false" list="font-list"></label>
   <label>Police du texte <input type="text" data-var="--font-body" spellcheck="false" list="font-list"></label>
   <datalist id="font-list">
-    <option value="Libre Baskerville"><option value="Source Serif 4"><option value="Merriweather"><option value="Lora"><option value="Playfair Display">
-    <option value="Public Sans"><option value="Inter"><option value="IBM Plex Sans"><option value="DM Sans"><option value="Roboto"><option value="Open Sans"><option value="Montserrat">
-    <option value="Georgia"><option value="Arial"><option value="Segoe UI"><option value="Calibri"><option value="Verdana">
-  </datalist>
-  <p class="contrast" aria-live="polite"></p>
+    <option value="Libre Baskerville"></option><option value="Source Serif 4"></option><option value="Merriweather"></option><option value="Lora"></option><option value="Playfair Display">
+    </option><option value="Public Sans"></option><option value="Inter"></option><option value="IBM Plex Sans"></option><option value="DM Sans"></option><option value="Roboto"></option><option value="Open Sans"></option><option value="Montserrat">
+    </option><option value="Georgia"></option><option value="Arial"></option><option value="Segoe UI"></option><option value="Calibri"></option><option value="Verdana">
+  </option></datalist>
+  <p class="contrast" aria-live="polite">Contraste : <span class="">texte 17.4:1 ✓</span> · <span class="">sur-titres 4.7:1 ✓</span> · <span class="">boutons 3.2:1 ✓</span> · <span class="">slides sombres 18.9:1 ✓</span></p>
   <p class="hint">Polices : un nom de Google Fonts, ou une police système (Georgia, Arial, Segoe UI…). Ctrl+S enregistre le thème avec le deck.</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="theme-reset">Annuler les changements</button><button type="button" id="theme-yaml" title="Pour en faire le thème de tous les decks du projet">Copier pour deck-theme.yml</button><button type="button" id="theme-close">Fermer</button></div>
-  <textarea class="yaml" readonly hidden rows="7"></textarea>
+  <textarea class="yaml" readonly="" hidden="" rows="7"></textarea>
 </form>
 
 <script>
@@ -2312,5 +2309,7 @@ wake(); // visible 2 s à l'ouverture, le temps de voir les raccourcis
 offerDraft();
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { checkOverflow(); renderHud(); });
 </script>
-</body>
-</html>
+
+
+
+</body></html>
