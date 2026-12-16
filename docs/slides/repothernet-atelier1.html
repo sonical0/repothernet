@@ -366,7 +366,7 @@
   html[data-deck-style="dossier"] .roadmap .st { font-family: var(--mono); font-weight: 500; letter-spacing: 0; text-transform: none; background: transparent !important; border: 2px solid currentColor; }
   html[data-deck-style="dossier"] .btn { font-weight: 700; }
 </style>
-<meta name="deck-edited" content="2026-12-16T21:11:41.243Z"></head>
+<meta name="deck-edited" content="2026-12-16T21:29:53.433Z"></head>
 <body>
 <div id="stage">
 
@@ -434,8 +434,8 @@
 <p class="eyebrow">Les prétraitements</p>
 <h2>Tout ce qui est mécanique est automatisé</h2>
 <div class="grid"><div class="col"><h3>Intégrés</h3>
-<ul><li>Front matter, valeurs, nom de fichier, périmètre</li><li>La CVE existe (cve.org), pas de doublon</li><li>Liens morts, source officielle</li><li>Secrets <b>bloquants</b> ; données personnelles et mots signalés</li><li>Labels automatiques, <code>CODEOWNERS</code></li><li>Robot CERT-FR : 10 sujets par jour, déjà 10 issues ouvertes</li></ul></div><div class="col"><h3>Non intégrés, et pourquoi</h3>
-<ul><li><b>Relecteur LLM</b> et score de qualité : clé en secret, quotas, PR de fork sans secrets</li><li><b>Deux relecteurs</b> : nous sommes deux, l'auteur ne se relit pas</li><li><b>giscus</b> et score de la communauté : dépôt public et Discussions requis, ★★★</li><li><b>Aperçu par PR</b> : un second hébergeur ; la recette en tient lieu</li></ul></div></div>
+<ul class=""><li>Front matter, valeurs, nom de fichier, périmètre</li><li>La CVE existe (cve.org), pas de doublon</li><li>Liens morts, source officielle</li><li>Labels automatiques, <code>CODEOWNERS</code></li><li>Robot CERT-FR : 10 sujets par jour, déjà 10 issues ouvertes</li></ul></div><div class="col"><h3 class="">Non intégrés, et pourquoi</h3>
+<ul class=""><li><b>Relecteur LLM</b> et score de qualité : clé en secret, quotas, PR de fork sans secrets, secrets <b>bloquants</b></li><li><b>Deux relecteurs</b> : nous sommes deux, l'auteur ne se relit pas</li><li><b>giscus</b> et score de la communauté : dépôt public et Discussions requis, ★★★</li><li><b>Aperçu par PR</b> : un second hébergeur ; la recette en tient lieu</li></ul></div></div>
 <p class="footer">Repothernet · TRDE512 · Intégration continue · 8</p>
 <aside>Le tableau complet, option par option, est dans le README, section « État au rendu de l'atelier 2 ». La protection des branches est un réglage du dépôt, activé au passage en public.</aside>
 </section>
@@ -531,7 +531,7 @@
     <option value="citation">Citation</option><option value="photo">Image pleine page</option>
     <option value="avantapres">Avant / après</option><option value="frise">Frise chronologique</option>
   </select><button type="button" class="ico" data-act="dup" title="Dupliquer la slide" aria-label="Dupliquer la slide">⧉</button><button type="button" class="ico" data-act="del" title="Supprimer la slide" aria-label="Supprimer la slide">🗑︎</button></span>
-  <span class="tb-g"><button type="button" class="ico" data-act="left" title="Déplacer la slide à gauche (Alt+←)" aria-label="Déplacer la slide à gauche" disabled="">◀</button><button type="button" class="ico" data-act="right" title="Déplacer la slide à droite (Alt+→)" aria-label="Déplacer la slide à droite">▶</button></span>
+  <span class="tb-g"><button type="button" class="ico" data-act="left" title="Déplacer la slide à gauche (Alt+←)" aria-label="Déplacer la slide à gauche">◀</button><button type="button" class="ico" data-act="right" title="Déplacer la slide à droite (Alt+→)" aria-label="Déplacer la slide à droite">▶</button></span>
   <span class="tb-g"><button type="button" data-act="steps" aria-pressed="false" title="Apparition progressive des puces, cartes, étapes et lignes">▸ Progressif</button><select data-act="variant" title="Fond de la slide">
     <option value="">Fond normal</option><option value="alt">Fond secondaire</option>
     <option value="dark">Fond sombre</option><option value="cover dark">Couverture sombre</option><option value="cover">Couverture claire</option><option value="photo">Image pleine page</option>
@@ -549,8 +549,8 @@
     <option value="quote">Citation</option><option value="compare">Avant / après</option><option value="timeline">Frise chronologique</option>
   </select></span>
   <span class="tb-g"><button type="button" class="ico" data-fmt="bold" title="Gras (Ctrl+B)" aria-label="Gras"><b>G</b></button><button type="button" class="ico" data-fmt="italic" title="Italique (Ctrl+I)" aria-label="Italique"><i>I</i></button><button type="button" class="ico" data-fmt="link" title="Lien sur le texte sélectionné (Ctrl+K)" aria-label="Lien sur le texte sélectionné">🔗︎</button></span>
-  <span class="tb-g"><button type="button" class="ico" data-act="blk-up" title="Monter le bloc" aria-label="Monter le bloc">↑</button><button type="button" class="ico" data-act="blk-down" title="Descendre le bloc" aria-label="Descendre le bloc">↓</button><button type="button" class="ico" data-act="blk-del" title="Supprimer le bloc" aria-label="Supprimer le bloc">✕</button></span>
-  <span class="tb-ctx"><button type="button" data-ctx="item+">+ Point</button><button type="button" data-ctx="item-">− Point</button></span>
+  <span class="tb-g"><button type="button" class="ico" data-act="blk-up" title="Monter le bloc" aria-label="Monter le bloc" disabled="">↑</button><button type="button" class="ico" data-act="blk-down" title="Descendre le bloc" aria-label="Descendre le bloc" disabled="">↓</button><button type="button" class="ico" data-act="blk-del" title="Supprimer le bloc" aria-label="Supprimer le bloc" disabled="">✕</button></span>
+  <span class="tb-ctx"></span>
   <label class="tb-link" hidden="">Lien <input type="text" data-act="href" spellcheck="false" placeholder="https://… ou page.html"></label>
   <span class="tb-hint">bloc courant : celui du curseur (cadre pointillé)</span>
  </div>
@@ -570,7 +570,7 @@
     </option><option value="Public Sans"></option><option value="Inter"></option><option value="IBM Plex Sans"></option><option value="DM Sans"></option><option value="Roboto"></option><option value="Open Sans"></option><option value="Montserrat">
     </option><option value="Georgia"></option><option value="Arial"></option><option value="Segoe UI"></option><option value="Calibri"></option><option value="Verdana">
   </option></datalist>
-  <p class="contrast" aria-live="polite"></p>
+  <p class="contrast" aria-live="polite">Contraste : <span class="">texte 17.4:1 ✓</span> · <span class="">sur-titres 4.7:1 ✓</span> · <span class="">boutons 3.2:1 ✓</span> · <span class="">slides sombres 18.9:1 ✓</span></p>
   <p class="hint">Polices : un nom de Google Fonts, ou une police système (Georgia, Arial, Segoe UI…). Ctrl+S enregistre le thème avec le deck.</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="theme-reset">Annuler les changements</button><button type="button" id="theme-yaml" title="Pour en faire le thème de tous les decks du projet">Copier pour deck-theme.yml</button><button type="button" id="theme-close">Fermer</button></div>
   <textarea class="yaml" readonly="" hidden="" rows="7"></textarea>
@@ -2309,6 +2309,7 @@ wake(); // visible 2 s à l'ouverture, le temps de voir les raccourcis
 offerDraft();
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { checkOverflow(); renderHud(); });
 </script>
+
 
 
 </body></html>
