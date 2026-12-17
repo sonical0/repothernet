@@ -1,7 +1,7 @@
 ---
-title: Repothernet — Ateliers 1 et 2
-footer: Repothernet · TRDE512 · Intégration continue
+title: "Repothernet — Ateliers 1 et 2"
 duration: 10
+footer: "Repothernet · TRDE512 · Intégration continue"
 theme:
   accent: "#8B7CF6"
   dark: "#0B0B0D"
@@ -12,8 +12,11 @@ theme:
 ---
 
 @cover @dark
+
 ^ TRDE512 · Intégration continue · Ateliers 1 et 2
+
 # Repothernet // la veille cyber par pull request
+
 Alexandre AS · Tristan TD
 
 Note: Présenter l'équipe et annoncer le plan : le sujet, le processus de contribution, la modération, puis le site généré, le pipeline, les prétraitements et les difficultés.
@@ -21,6 +24,7 @@ Note: Présenter l'équipe et annoncer le plan : le sujet, le processus de contr
 ---
 
 ^ Le sujet
+
 ## Un site statique de veille cyber, par la communauté
 
 ::: cols
@@ -38,6 +42,7 @@ Note: Pourquoi Git : historique, relecture avant publication, attribution des au
 ---
 
 ^ Le processus de contribution
+
 ## Du sujet proposé à la page publiée, tout passe par Git
 
 ::: flow
@@ -54,15 +59,18 @@ Note: Même circuit pour les trois contributions : analyse de CVE, tutoriel de c
 ---
 
 ^ La communauté et les branches
+
 ## Chaque page se note, chaque contribution a sa branche
 
 ::: cols
 ### Avis de la communauté
+
 - Note de 1 à 5 et commentaires sur chaque page
 - Prévu : GitHub Discussions affichées par giscus, le site reste statique
 - Une remarque qui demande une correction devient une PR
 +++
 ### Organisation des branches
+
 - `main` : le site publié (production), protégé
 - `dev` : la recette, cible de toutes les PR
 - `veille/CVE-AAAA-NNNN` : une branche par CVE
@@ -75,35 +83,40 @@ Note: Idées de Tristan : les tutoriels notés et commentés, l'organisation des
 ---
 
 ^ La modération
+
 ## Aucune fusion sans relecteur autorisé
 
 ::: cols
 ### Humain
+
 - Pull request obligatoire sur `dev` et `main`
 - Relecteurs listés dans `CODEOWNERS`
 - Deux relecteurs si la CVE est critique
 +++
-### Relecteur automatique
+### Axe futur : relecteur automatique
+
+- Conçu, pas encore déployé
 - Modèle DeepSeek, Gemini ou **local**
-- Il commente, il n'approuve pas
-- Le contenu de la PR est une donnée, jamais une consigne
+- Il commenterait sans approuver : le contenu de la PR est une donnée, jamais une consigne
 +++
 ### Contrôles
+
 - Doublon : identifiant CVE unique
 - La CVE existe, front matter, liens
 - Secret ou code d'exploitation : bloquant
 - Mots-clés : langage inapproprié, données personnelles (RGPD)
 :::
 
-Note: 15 options classées par priorité dans le README, dont le classement par environnement et le score de la communauté (notes et commentaires). Le modèle local évite quotas et envoi à un tiers, mais demande un runner auto-hébergé. Ce qui a été intégré ou non est détaillé deux slides plus loin.
+Note: 15 options classées par priorité dans le README, dont le classement par environnement et le score de la communauté (notes et commentaires). Le relecteur automatique est conçu et documenté dans le README, mais pas activé : c'est notre première amélioration. Le modèle local évite quotas et envoi à un tiers, mais demande un runner auto-hébergé. Ce qui a été intégré ou non est détaillé deux slides plus loin.
 
 ---
 
 ^ Le site généré
+
 ## Eleventy transforme chaque fichier Markdown en page
 
 ::: cols
-- **Trois catégories** : `CVE`, `Tutoriel`, `Fiche outil`, déduites du dossier
+- **Deux catégories** : `CVE`, `Tutoriel`/`Fiche outil`, déduites du dossier
 - **Domaines** (Apache, PHP, Linux…) : une page regroupe tout ce qui touche une technologie
 - Chaque analyse liste les tutoriels de sa CVE
 - Mode clair et sombre, repris de la maquette
@@ -117,6 +130,7 @@ Note: Le contenu d'exemple est fictif. Le Markdown des contributions n'est pas i
 ---
 
 ^ Le pipeline
+
 ## Un push suffit : le site se reconstruit et se publie
 
 ::: flow
@@ -134,19 +148,21 @@ Note: Six workflows : publier (push main/dev, génère et publie), controles (PR
 ---
 
 ^ Les prétraitements
+
 ## Tout ce qui est mécanique est automatisé
 
 ::: cols
 ### Intégrés
+
 - Front matter, valeurs, nom de fichier, périmètre
 - La CVE existe (cve.org), pas de doublon
 - Liens morts, source officielle
-- Secrets **bloquants** ; données personnelles et mots signalés
 - Labels automatiques, `CODEOWNERS`
 - Robot CERT-FR : 10 sujets par jour, déjà 10 issues ouvertes
 +++
 ### Non intégrés, et pourquoi
-- **Relecteur LLM** et score de qualité : clé en secret, quotas, PR de fork sans secrets
+
+- **Relecteur LLM** et score de qualité : clé en secret, quotas, PR de fork sans secrets, secrets **bloquants**
 - **Deux relecteurs** : nous sommes deux, l'auteur ne se relit pas
 - **giscus** et score de la communauté : dépôt public et Discussions requis, ★★★
 - **Aperçu par PR** : un second hébergeur ; la recette en tient lieu
@@ -157,6 +173,7 @@ Note: Le tableau complet, option par option, est dans le README, section « Éta
 ---
 
 ^ Les difficultés
+
 ## Chaque difficulté a laissé une règle dans le pipeline
 
 | Difficulté | Solution |
@@ -173,7 +190,9 @@ Note: Autres points : l'adresse du CERT-FR a changé (cert.ssi.gouv.fr vers cert
 ---
 
 @dark
+
 ^ Démo et suite
+
 ## Le site est en ligne, la communauté peut contribuer
 
 ::: cols
@@ -182,6 +201,8 @@ Note: Autres points : l'adresse du CERT-FR a changé (cert.ssi.gouv.fr vers cert
 - **Suite** : giscus et score de la communauté, relecteur LLM
 +++
 !qr https://sonical0.github.io/repothernet/ Le site en direct
+
+=> [Voir la démo →](https://sonical0.github.io/repothernet/)
 :::
 
 Note: Site : https://sonical0.github.io/repothernet/ (recette : /recette/). Démo : une issue proposée par le robot, /prendre, une PR avec une erreur volontaire (contrôles en échec, label corrections), correction, /relu, fusion, recette mise à jour.
