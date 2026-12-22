@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   publier:
+    # GitHub seul publie : Gitea lit aussi ce fichier et créerait une gh-pages divergente (forge-sync).
+    if: github.server_url == 'https://github.com'
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le dépôt
